@@ -1,0 +1,62 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode build products and test results
+build/
+DerivedData/
+*.app/
+*.ipa
+*.xcarchive/
+*.xcresult/
+*.dSYM/
+*.dSYM.zip
+*.hmap
+
+# Personal Xcode state; shared projects and schemes stay versioned
+xcuserdata/
+*.xcuserstate
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager build/cache files; keep Package.resolved
+.build/
+.swiftpm/
+
+# Local signing material and environment files
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Local game imports and saved progress
+ROMs/
+Cartridges/
+SaveStates/
+*.a26
+*.bin
+# This original CC0 diagnostic ROM is part of the app
+!DuoArcade/Emulation/DuoColorTest.a26
+
+# Scratch screenshots; the README gallery in docs/images stays versioned
+/Previews/
+
+# Python tooling and editor temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.venv/
+/venv/
+*.swp
+*.swo
+*~

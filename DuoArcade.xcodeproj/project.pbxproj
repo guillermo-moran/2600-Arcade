@@ -1,0 +1,838 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02946C4BEEDD033C4275BF0C /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 28771171EBD57BF8C4B33E47 /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		079D6465FAE3BDB7205F080F /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx in Sources */ = {isa = PBXBuildFile; fileRef = BC3F0716E018FF23F33D8BF2 /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		08321C3149E7D7E54774AEE8 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 2BB243CF417FC505EE18BBD9 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		09E973A9EF180BDDACBD91AA /* Vendor/Stella2014/stella/src/emucore/PropsSet.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 523F77B0AC06E22545B7E94F /* Vendor/Stella2014/stella/src/emucore/PropsSet.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		116288D64C8B022181CE8D34 /* Vendor/Stella2014/stella/src/emucore/TrackBall.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 5DE50B142B5906C8EA87E0DD /* Vendor/Stella2014/stella/src/emucore/TrackBall.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		126215F4E231D8C2D3D946E6 /* Vendor/Stella2014/stella/src/emucore/CartX07.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C35FD3DC1956DDF1B81B8989 /* Vendor/Stella2014/stella/src/emucore/CartX07.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		127214726DF79E99E91FD09D /* Vendor/Stella2014/stella/src/emucore/CartGL.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A6B55E8522C564B151855AF0 /* Vendor/Stella2014/stella/src/emucore/CartGL.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		13A083FCDAB81E85B157C016 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c in Sources */ = {isa = PBXBuildFile; fileRef = 76C0DF084CBA1F6B71116683 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		14C2C9D0D41B35E7D7C1E7B5 /* Vendor/Stella2014/stella/src/emucore/Cart4K.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D074C179B379E476197CCA4B /* Vendor/Stella2014/stella/src/emucore/Cart4K.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		1665F71667B4D24B8F7CD43D /* Vendor/Stella2014/stella/src/emucore/SaveKey.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 35C5A9552FDE8D378CCF18A1 /* Vendor/Stella2014/stella/src/emucore/SaveKey.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		18F2ADDC8E9CAB94BC5851B1 /* Vendor/Stella2014/stella/src/emucore/CartFC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 153D96B0911B3BB1B7A2238E /* Vendor/Stella2014/stella/src/emucore/CartFC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		1D62F52C098107EA4D445312 /* Vendor/Stella2014/stella/src/emucore/CartCM.cxx in Sources */ = {isa = PBXBuildFile; fileRef = AFC0D13796A95AB4A1F7BF42 /* Vendor/Stella2014/stella/src/emucore/CartCM.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		1DDF87131F164272D8ADE162 /* Vendor/Stella2014/stella/src/emucore/CartF8.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 36AAB353F6252BD361DB0CE3 /* Vendor/Stella2014/stella/src/emucore/CartF8.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		225C065BF8C482CCB046AACC /* Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A3FA71C38E411655E31D839B /* Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2418728484DA9E71938EA7E6 /* Vendor/Stella2014/stella/src/emucore/Booster.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C44A6BF85319FBB33015E91A /* Vendor/Stella2014/stella/src/emucore/Booster.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2715EFF1205232B8D5AF0F91 /* Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D261C5FA44EA9D8A18556228 /* Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2720435C30D0E721E4B0524D /* DuoArcade/Emulation/AtariBridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 32FB502840CFF9EF56845451 /* DuoArcade/Emulation/AtariBridge.cpp */; };
+		29AA5643ADEB1D5CED8580D4 /* Vendor/Stella2014/stella/src/emucore/Serializer.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8255C96E5D4707B4956CFCCD /* Vendor/Stella2014/stella/src/emucore/Serializer.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2BC82C769903104279093707 /* Vendor/Stella2014/stella/src/emucore/System.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 9B171F9CF35A9461CA363276 /* Vendor/Stella2014/stella/src/emucore/System.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2C7BE1B146B0179A97CEDD83 /* Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx in Sources */ = {isa = PBXBuildFile; fileRef = EA37E90E23FE03276A4B3C41 /* Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2E9B29EE08F160C5F1245D4C /* Vendor/Stella2014/stella/src/emucore/M6532.cxx in Sources */ = {isa = PBXBuildFile; fileRef = AE2EEF256F70B1CD39799A3A /* Vendor/Stella2014/stella/src/emucore/M6532.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		2F69760D09B26C8423C80162 /* Vendor/Stella2014/libretro-common/file/file_path_io.c in Sources */ = {isa = PBXBuildFile; fileRef = 91917AB3D55A3B8702DF440F /* Vendor/Stella2014/libretro-common/file/file_path_io.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		3316FB0CC794674D262DAD85 /* DuoArcade/Emulation/StellaLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = 527A0B018C3949AFE288FCE1 /* DuoArcade/Emulation/StellaLicense.txt */; };
+		34F863746ECDFA5F49A73CC0 /* Vendor/Stella2014/stella/src/emucore/CartMVC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 644B47106388DC13D5D9B09B /* Vendor/Stella2014/stella/src/emucore/CartMVC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		3990C92ACFBAC6491A52AFF1 /* Vendor/Stella2014/stella/src/emucore/CartCDF.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 66EC9245DDA5DA047F391B95 /* Vendor/Stella2014/stella/src/emucore/CartCDF.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		43BED3E00AB5D8ECD48243B9 /* Vendor/Stella2014/stella/src/emucore/CartBUS.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 7A0A5BAF8307CD5A2DC95DC3 /* Vendor/Stella2014/stella/src/emucore/CartBUS.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		48B3C0C166DE1618B63A9156 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 04B99DB5519FA6B74E2A1B71 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		54150B779315E114AB708BF6 /* Vendor/Stella2014/stella/src/emucore/CartCTY.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C4EE018FDB413E6662D2C9B0 /* Vendor/Stella2014/stella/src/emucore/CartCTY.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		543ED5187BC256ADCDC5DB62 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 0291D71582202076F0C6A8D3 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		553DB9693C47D6D3ADA43B46 /* Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A7C816EBBACD8789BDF2E4D9 /* Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		5B1D01456D4547A0D7F070A9 /* Vendor/Stella2014/libretro-common/compat/compat_snprintf.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A734BC4E581662AFBCB4B20 /* Vendor/Stella2014/libretro-common/compat/compat_snprintf.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		5D3C8137A1CEC921766FD2EE /* Vendor/Stella2014/stella/src/emucore/CartCV.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 50D5DEB467A5E971DC6887ED /* Vendor/Stella2014/stella/src/emucore/CartCV.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		5F0E879BC2FA7CC64F239B12 /* Vendor/Stella2014/stella/src/emucore/TIASnd.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 81A4FE7B9E8B89DD341D6E5B /* Vendor/Stella2014/stella/src/emucore/TIASnd.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		5F5DF2BB77EA810568E1C94E /* Vendor/Stella2014/stella/src/emucore/CartF4.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 4AEDC26877DB98B0FB4C1DF7 /* Vendor/Stella2014/stella/src/emucore/CartF4.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		6008115FB49117DB36361A3F /* Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 9B6E08E97B7700E01504AE09 /* Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		603C92879A8F54603B126E9A /* Vendor/Stella2014/stella/src/emucore/CartBF.cxx in Sources */ = {isa = PBXBuildFile; fileRef = B66B057F4D80EBFC48626E16 /* Vendor/Stella2014/stella/src/emucore/CartBF.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		610FF456BC06842C4C5809A7 /* Vendor/Stella2014/stella/src/emucore/CartF6.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A5D43DC23E501F3FED590489 /* Vendor/Stella2014/stella/src/emucore/CartF6.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		61513461415A7DD2CD8D2180 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx in Sources */ = {isa = PBXBuildFile; fileRef = F79CCECB94BA36C057D5B7F7 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		61814F9965D3B46788D4E0BB /* Vendor/Stella2014/stella/src/emucore/Cart3E.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 4C3C7CA9AB602CA4BD9459EF /* Vendor/Stella2014/stella/src/emucore/Cart3E.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		6241213D510676CD0E22B8C6 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D585AF26891C731D6B3F7F26 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		62931CF2101DEB055739B419 /* Vendor/Stella2014/stella/src/emucore/TIA.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 55215BAEED953C2C3969C4FB /* Vendor/Stella2014/stella/src/emucore/TIA.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		6D050244ECCBB5CD7C848C85 /* DuoArcade/Emulation/AtariEmulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */; };
+		6D5C1D20BC5686E38F5B1585 /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D27ECF4C493CECD4F0D866CC /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		6E420785F926FDEE2D187908 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 03EA707149354CA2B34D7952 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		6E8E58E038D62ABCE8ACABAC /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 84E1C7D2DC08C3ACB86A375D /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		70DDC693271A69AA1689C930 /* Vendor/Stella2014/libretro-common/compat/compat_strl.c in Sources */ = {isa = PBXBuildFile; fileRef = 4747789D42652F811AAAA751 /* Vendor/Stella2014/libretro-common/compat/compat_strl.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		73BDDFEC381666BC75259DD3 /* Vendor/Stella2014/stella/src/emucore/CartF0.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 386362E3708BA6756F27A2C2 /* Vendor/Stella2014/stella/src/emucore/CartF0.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7413BB5B8A217620B594A6E2 /* Vendor/Stella2014/stella/src/emucore/CartFA.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 1855B5EFC822CD58FFA9C380 /* Vendor/Stella2014/stella/src/emucore/CartFA.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		753C4D1223D5EEC20FC8B3A5 /* Vendor/Stella2014/stella/src/emucore/CartMDM.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 454CD0CBF72B945E277280B0 /* Vendor/Stella2014/stella/src/emucore/CartMDM.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		75A5879211E8B6FEA21A04A4 /* Vendor/Stella2014/stella/src/emucore/Settings.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 0611B98A0D0A093A3F1CA451 /* Vendor/Stella2014/stella/src/emucore/Settings.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		75B50AAFAF27AEE1C002A4B0 /* Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 9973337179CE576C38AC1ECC /* Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		772EA5C8D6CD74AB79530684 /* Vendor/Stella2014/stella/src/common/Base.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 360D51F57ED6EADEDE4A5C12 /* Vendor/Stella2014/stella/src/common/Base.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7A5CD1B7108E17B54A1A1977 /* Vendor/Stella2014/libretro-common/streams/file_stream.c in Sources */ = {isa = PBXBuildFile; fileRef = 7EBFC4CF57DDAB8571F5211B /* Vendor/Stella2014/libretro-common/streams/file_stream.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7AE9CB44224D317CF594B947 /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c in Sources */ = {isa = PBXBuildFile; fileRef = F7D86C293023B3161012D50B /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7C4672D5CE780147AF3EDC4C /* Vendor/Stella2014/stella/src/emucore/CartMC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A0E44C5B477C64F52FBB56DC /* Vendor/Stella2014/stella/src/emucore/CartMC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7CB0D660CF94621A47BD8412 /* Vendor/Stella2014/stella/src/emucore/M6502.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 7AEE731983958E6574D55F49 /* Vendor/Stella2014/stella/src/emucore/M6502.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7CC98D331F0EAB11BBE6E470 /* Vendor/Stella2014/stella/src/emucore/TIATables.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D121F9CB82D3E1BEDA3229F5 /* Vendor/Stella2014/stella/src/emucore/TIATables.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7D9E54B029C31BD3BAA0BDEC /* Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8AF84291DCDB7C8043A5CAD1 /* Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		7E1691BCE65E0A0FD517D1E8 /* Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 73F5A5D48EE876643705F66C /* Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		82B8B5BF0A46DF6E139A1144 /* Vendor/Stella2014/stella/src/emucore/Cart3F.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C510327B99E4B9FF734781E6 /* Vendor/Stella2014/stella/src/emucore/Cart3F.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		82BB3EC211D966D2ABDF2FD3 /* Vendor/Stella2014/libretro-common/string/stdstring.c in Sources */ = {isa = PBXBuildFile; fileRef = 66DACDA304772C2C79912E38 /* Vendor/Stella2014/libretro-common/string/stdstring.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		82D94481A78367B7D1EC884E /* Vendor/Stella2014/stella/src/common/Sound.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A084905A53D8D6747D46203C /* Vendor/Stella2014/stella/src/common/Sound.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		843667CD74D91D51C19EFB28 /* Vendor/Stella2014/stella/src/emucore/Cart2K.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 606DA7E1031F1E64F41F0A45 /* Vendor/Stella2014/stella/src/emucore/Cart2K.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		85B02B9E36DAEEE53B608EA9 /* Vendor/Stella2014/stella/src/emucore/Props.cxx in Sources */ = {isa = PBXBuildFile; fileRef = B106E82DDCE1AE483226D576 /* Vendor/Stella2014/stella/src/emucore/Props.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		877CEC88C73484CEA301D7C0 /* DuoArcade/Emulation/AtariScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FEADFA4BC0773981FD0F104 /* DuoArcade/Emulation/AtariScreen.swift */; };
+		8861544A421918D09C57A90B /* Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 91828683BAA2E024359D2BFC /* Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		8AAD2BBE7A1A18CED98F35C7 /* Vendor/Stella2014/stella/src/emucore/Switches.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D590FF5A02A9CDB8860A81CC /* Vendor/Stella2014/stella/src/emucore/Switches.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		8EBDB1B8F1D868605CD07B2B /* Vendor/Stella2014/stella/src/emucore/MD5.cxx in Sources */ = {isa = PBXBuildFile; fileRef = A1E5F4C9862EBDF18F12ACE5 /* Vendor/Stella2014/stella/src/emucore/MD5.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		90CDDAE432111B51FA6D1575 /* Vendor/Stella2014/libretro-common/encodings/encoding_utf.c in Sources */ = {isa = PBXBuildFile; fileRef = 821864B5980D42A7C95BC0ED /* Vendor/Stella2014/libretro-common/encodings/encoding_utf.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		918E4EF5F8E88541DD1F8CD6 /* Vendor/Stella2014/stella/src/emucore/NullDev.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 6D7F495335DB1D0495E59D13 /* Vendor/Stella2014/stella/src/emucore/NullDev.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		A10000000000000000000021 /* DuoArcadeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000031 /* DuoArcadeApp.swift */; };
+		A10000000000000000000022 /* CabinetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000032 /* CabinetView.swift */; };
+		A10000000000000000000023 /* ControlDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000033 /* ControlDeck.swift */; };
+		A10000000000000000000024 /* GameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000034 /* GameScreen.swift */; };
+		A10000000000000000000025 /* ArcadeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* ArcadeModel.swift */; };
+		A10000000000000000000026 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000036 /* Assets.xcassets */; };
+		A14CDDBE479DA0194085AB9E /* Vendor/Stella2014/stella/src/emucore/Control.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C7E48B42975502DB117BFE2D /* Vendor/Stella2014/stella/src/emucore/Control.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		A20000000000000000000011 /* License.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* License.txt */; };
+		A20000000000000000000012 /* COPYRIGHT.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* COPYRIGHT.txt */; };
+		A20000000000000000000013 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* ThirdPartyNotices.txt */; };
+		A45AFCABCABD1A272A4C5D33 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 23CEF6DB6D9EA4D5421D1F75 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		AB400E33D32378C610D43DA3 /* Vendor/Stella2014/stella/src/emucore/CartDF.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 83DC6BA382CF8BC8F035090C /* Vendor/Stella2014/stella/src/emucore/CartDF.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		B094EB77EE0767679A75E585 /* Vendor/Stella2014/stella/src/emucore/KidVid.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8B5E4246902C940EF0C5E1B8 /* Vendor/Stella2014/stella/src/emucore/KidVid.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		B79FD8AFA0AB92172E6957A3 /* Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c in Sources */ = {isa = PBXBuildFile; fileRef = 81C4822E86C6A28BAB201287 /* Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		B7DFF9949072F5B95348804F /* Vendor/Stella2014/stella/src/emucore/Thumbulator.c in Sources */ = {isa = PBXBuildFile; fileRef = 8C3EF76BEC78BCEB08BA35D9 /* Vendor/Stella2014/stella/src/emucore/Thumbulator.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		BB1D64F53004E234B61D98A8 /* DuoArcade/Emulation/DuoColorTest.a26 in Resources */ = {isa = PBXBuildFile; fileRef = 1E14354742EA4FCDDCC8B4E8 /* DuoArcade/Emulation/DuoColorTest.a26 */; };
+		C002CBD2756823DA087CFD56 /* Vendor/Stella2014/libretro-common/file/file_path.c in Sources */ = {isa = PBXBuildFile; fileRef = 2BFFA92AC1105E9E0702C72E /* Vendor/Stella2014/libretro-common/file/file_path.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		C8EAD5BC647A0D8626BE259C /* Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c in Sources */ = {isa = PBXBuildFile; fileRef = D7DA2D9F7363B65957B9A97A /* Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		C93AF73FEF52666B58F1F199 /* Vendor/Stella2014/stella/src/emucore/CartFA2.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 75652D4FA855ADDD54629FB9 /* Vendor/Stella2014/stella/src/emucore/CartFA2.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		C9C07E3D2561C3314604CBE8 /* Vendor/Stella2014/stella/src/emucore/CompuMate.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 3B2F6364ED0645CAE49149C6 /* Vendor/Stella2014/stella/src/emucore/CompuMate.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		CD6C0EB8CE20C09A0013FE99 /* Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 60A0B5C318A8F4F97FA22D49 /* Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		CD741E5B0F3C154B0773AB16 /* Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 5AA672B82FBB8263763FAB24 /* Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		CE5BD674BCC40086ADA7DACB /* Vendor/Stella2014/stella/src/emucore/Console.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 67E5D9BDB742511991BA1FA7 /* Vendor/Stella2014/stella/src/emucore/Console.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		D014EA46FE29F7E1B9804631 /* Vendor/Stella2014/stella/src/emucore/CartARM.cxx in Sources */ = {isa = PBXBuildFile; fileRef = E52608A4A15EB342ABABA6A4 /* Vendor/Stella2014/stella/src/emucore/CartARM.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		D0F61FD657814033356C1A7D /* DuoArcadeTests/AtariEmulatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCA16EF5DFE0D494E4D0D30 /* DuoArcadeTests/AtariEmulatorTests.swift */; };
+		D1F4AE1D786095BCDF0B66B3 /* Vendor/Stella2014/stella/src/emucore/Joystick.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 887051DD671C1D1B38DE9831 /* Vendor/Stella2014/stella/src/emucore/Joystick.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		D4ADCCCE52E047698B745009 /* Vendor/Stella2014/stella/src/emucore/QuadTari.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C62E54AB6EE7BA6D15AB6AB0 /* Vendor/Stella2014/stella/src/emucore/QuadTari.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		DCA6CA05E8D410D85DF034E8 /* Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8B57BCC01A6BE1731109EE8E /* Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		E00FEF93F6B0315163979560 /* Vendor/Stella2014/libretro-common/compat/compat_posix_string.c in Sources */ = {isa = PBXBuildFile; fileRef = A3C4F661C194A1E44A83F638 /* Vendor/Stella2014/libretro-common/compat/compat_posix_string.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		E04ED0B734459046D8B39515 /* Vendor/Stella2014/libretro-common/time/rtime.c in Sources */ = {isa = PBXBuildFile; fileRef = ACC57801FB008B9E673AA60E /* Vendor/Stella2014/libretro-common/time/rtime.c */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		E1003566F226D90869EB2890 /* Vendor/Stella2014/libretro.cxx in Sources */ = {isa = PBXBuildFile; fileRef = F5D79CCACCB0DB37A2558076 /* Vendor/Stella2014/libretro.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		E79A3638C8AA193651B66611 /* Vendor/Stella2014/stella/src/emucore/CartUA.cxx in Sources */ = {isa = PBXBuildFile; fileRef = DDCA801C968E73FFA6B99D55 /* Vendor/Stella2014/stella/src/emucore/CartUA.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		E9927DC8423F6F0B43479332 /* Vendor/Stella2014/stella/src/emucore/AtariVox.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 99BC1D4E9D10C61D2D44D6F1 /* Vendor/Stella2014/stella/src/emucore/AtariVox.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		EA72799411F9A6D5D89C1199 /* Vendor/Stella2014/stella/src/emucore/CartDPC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = CB5540F6AE910C074A48DC6B /* Vendor/Stella2014/stella/src/emucore/CartDPC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		EBD45975985DBF42223B9500 /* Vendor/Stella2014/stella/src/emucore/Keyboard.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8BDE3541E3A7338D675B81E5 /* Vendor/Stella2014/stella/src/emucore/Keyboard.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		EBDE4379B3FDCFE74F7387FA /* Vendor/Stella2014/stella/src/emucore/Genesis.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8E9A02104FA5B1D30D164D55 /* Vendor/Stella2014/stella/src/emucore/Genesis.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		ECEB976848DF0DFDBD26FC87 /* Vendor/Stella2014/stella/src/emucore/Random.cxx in Sources */ = {isa = PBXBuildFile; fileRef = E077E7790A4BC074EB39CD27 /* Vendor/Stella2014/stella/src/emucore/Random.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		F21A367340242C42960BDA6D /* UI/RetroMenuPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 538172622E88789B43EBDD3A /* UI/RetroMenuPanel.swift */; };
+		FAD94DB67716674B732127FE /* Vendor/Stella2014/stella/src/emucore/CartSB.cxx in Sources */ = {isa = PBXBuildFile; fileRef = B80E651EB01767FE7402AA6A /* Vendor/Stella2014/stella/src/emucore/CartSB.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		FBCE0B0558A611093B6175FF /* Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 5EA2DA65AF503EA35932D457 /* Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		FC3A9674611A20788C6D9E0C /* Vendor/Stella2014/stella/src/emucore/CartE7.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 7FCAEFF0091DC5265E8D56F4 /* Vendor/Stella2014/stella/src/emucore/CartE7.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		FDA83595A8DF219D8CC545B3 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD94E0BC99414C21888696 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		FE75F9AF5AFEE3DA7A609750 /* Vendor/Stella2014/stella/src/emucore/Cart.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C4B2FC1FAF272B798C45375D /* Vendor/Stella2014/stella/src/emucore/Cart.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		FEFE4FB3875250CC468EA938 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D38B3DDDE6E8AD058A364BA2 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F6B3DEA84CA311C15B2B0E54 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000002;
+			remoteInfo = DuoArcade;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0291D71582202076F0C6A8D3 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartEF.cxx; sourceTree = SOURCE_ROOT; };
+		03EA707149354CA2B34D7952 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Driving.cxx; sourceTree = SOURCE_ROOT; };
+		04B99DB5519FA6B74E2A1B71 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/StateManager.cxx; sourceTree = SOURCE_ROOT; };
+		0611B98A0D0A093A3F1CA451 /* Vendor/Stella2014/stella/src/emucore/Settings.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Settings.cxx; sourceTree = SOURCE_ROOT; };
+		153D96B0911B3BB1B7A2238E /* Vendor/Stella2014/stella/src/emucore/CartFC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartFC.cxx; sourceTree = SOURCE_ROOT; };
+		1855B5EFC822CD58FFA9C380 /* Vendor/Stella2014/stella/src/emucore/CartFA.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartFA.cxx; sourceTree = SOURCE_ROOT; };
+		1E14354742EA4FCDDCC8B4E8 /* DuoArcade/Emulation/DuoColorTest.a26 */ = {isa = PBXFileReference; lastKnownFileType = file; path = DuoArcade/Emulation/DuoColorTest.a26; sourceTree = SOURCE_ROOT; };
+		23CEF6DB6D9EA4D5421D1F75 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Paddles.cxx; sourceTree = SOURCE_ROOT; };
+		24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcade/Emulation/AtariEmulator.swift; sourceTree = SOURCE_ROOT; };
+		28771171EBD57BF8C4B33E47 /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart0840.cxx; sourceTree = SOURCE_ROOT; };
+		2BB243CF417FC505EE18BBD9 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx; sourceTree = SOURCE_ROOT; };
+		2BFFA92AC1105E9E0702C72E /* Vendor/Stella2014/libretro-common/file/file_path.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/file/file_path.c"; sourceTree = SOURCE_ROOT; };
+		32FB502840CFF9EF56845451 /* DuoArcade/Emulation/AtariBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DuoArcade/Emulation/AtariBridge.cpp; sourceTree = SOURCE_ROOT; };
+		35C5A9552FDE8D378CCF18A1 /* Vendor/Stella2014/stella/src/emucore/SaveKey.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/SaveKey.cxx; sourceTree = SOURCE_ROOT; };
+		360D51F57ED6EADEDE4A5C12 /* Vendor/Stella2014/stella/src/common/Base.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/common/Base.cxx; sourceTree = SOURCE_ROOT; };
+		36AAB353F6252BD361DB0CE3 /* Vendor/Stella2014/stella/src/emucore/CartF8.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF8.cxx; sourceTree = SOURCE_ROOT; };
+		386362E3708BA6756F27A2C2 /* Vendor/Stella2014/stella/src/emucore/CartF0.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF0.cxx; sourceTree = SOURCE_ROOT; };
+		3B2F6364ED0645CAE49149C6 /* Vendor/Stella2014/stella/src/emucore/CompuMate.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CompuMate.cxx; sourceTree = SOURCE_ROOT; };
+		454CD0CBF72B945E277280B0 /* Vendor/Stella2014/stella/src/emucore/CartMDM.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartMDM.cxx; sourceTree = SOURCE_ROOT; };
+		4747789D42652F811AAAA751 /* Vendor/Stella2014/libretro-common/compat/compat_strl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/compat_strl.c"; sourceTree = SOURCE_ROOT; };
+		4AEDC26877DB98B0FB4C1DF7 /* Vendor/Stella2014/stella/src/emucore/CartF4.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF4.cxx; sourceTree = SOURCE_ROOT; };
+		4C3C7CA9AB602CA4BD9459EF /* Vendor/Stella2014/stella/src/emucore/Cart3E.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart3E.cxx; sourceTree = SOURCE_ROOT; };
+		50D5DEB467A5E971DC6887ED /* Vendor/Stella2014/stella/src/emucore/CartCV.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartCV.cxx; sourceTree = SOURCE_ROOT; };
+		523F77B0AC06E22545B7E94F /* Vendor/Stella2014/stella/src/emucore/PropsSet.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/PropsSet.cxx; sourceTree = SOURCE_ROOT; };
+		527A0B018C3949AFE288FCE1 /* DuoArcade/Emulation/StellaLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = DuoArcade/Emulation/StellaLicense.txt; sourceTree = SOURCE_ROOT; };
+		538172622E88789B43EBDD3A /* UI/RetroMenuPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI/RetroMenuPanel.swift; sourceTree = "<group>"; };
+		55215BAEED953C2C3969C4FB /* Vendor/Stella2014/stella/src/emucore/TIA.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/TIA.cxx; sourceTree = SOURCE_ROOT; };
+		5A734BC4E581662AFBCB4B20 /* Vendor/Stella2014/libretro-common/compat/compat_snprintf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/compat_snprintf.c"; sourceTree = SOURCE_ROOT; };
+		5AA672B82FBB8263763FAB24 /* Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx; sourceTree = SOURCE_ROOT; };
+		5DE50B142B5906C8EA87E0DD /* Vendor/Stella2014/stella/src/emucore/TrackBall.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/TrackBall.cxx; sourceTree = SOURCE_ROOT; };
+		5EA2DA65AF503EA35932D457 /* Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx; sourceTree = SOURCE_ROOT; };
+		606DA7E1031F1E64F41F0A45 /* Vendor/Stella2014/stella/src/emucore/Cart2K.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart2K.cxx; sourceTree = SOURCE_ROOT; };
+		60A0B5C318A8F4F97FA22D49 /* Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx; sourceTree = SOURCE_ROOT; };
+		644B47106388DC13D5D9B09B /* Vendor/Stella2014/stella/src/emucore/CartMVC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartMVC.cxx; sourceTree = SOURCE_ROOT; };
+		66DACDA304772C2C79912E38 /* Vendor/Stella2014/libretro-common/string/stdstring.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/string/stdstring.c"; sourceTree = SOURCE_ROOT; };
+		66EC9245DDA5DA047F391B95 /* Vendor/Stella2014/stella/src/emucore/CartCDF.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartCDF.cxx; sourceTree = SOURCE_ROOT; };
+		67E5D9BDB742511991BA1FA7 /* Vendor/Stella2014/stella/src/emucore/Console.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Console.cxx; sourceTree = SOURCE_ROOT; };
+		6D7F495335DB1D0495E59D13 /* Vendor/Stella2014/stella/src/emucore/NullDev.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/NullDev.cxx; sourceTree = SOURCE_ROOT; };
+		73F5A5D48EE876643705F66C /* Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx; sourceTree = SOURCE_ROOT; };
+		75652D4FA855ADDD54629FB9 /* Vendor/Stella2014/stella/src/emucore/CartFA2.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartFA2.cxx; sourceTree = SOURCE_ROOT; };
+		76C0DF084CBA1F6B71116683 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c"; sourceTree = SOURCE_ROOT; };
+		7A0A5BAF8307CD5A2DC95DC3 /* Vendor/Stella2014/stella/src/emucore/CartBUS.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartBUS.cxx; sourceTree = SOURCE_ROOT; };
+		7AEE731983958E6574D55F49 /* Vendor/Stella2014/stella/src/emucore/M6502.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/M6502.cxx; sourceTree = SOURCE_ROOT; };
+		7EBFC4CF57DDAB8571F5211B /* Vendor/Stella2014/libretro-common/streams/file_stream.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/streams/file_stream.c"; sourceTree = SOURCE_ROOT; };
+		7FCAEFF0091DC5265E8D56F4 /* Vendor/Stella2014/stella/src/emucore/CartE7.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartE7.cxx; sourceTree = SOURCE_ROOT; };
+		7FEADFA4BC0773981FD0F104 /* DuoArcade/Emulation/AtariScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcade/Emulation/AtariScreen.swift; sourceTree = SOURCE_ROOT; };
+		81A4FE7B9E8B89DD341D6E5B /* Vendor/Stella2014/stella/src/emucore/TIASnd.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/TIASnd.cxx; sourceTree = SOURCE_ROOT; };
+		81C4822E86C6A28BAB201287 /* Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c"; sourceTree = SOURCE_ROOT; };
+		821864B5980D42A7C95BC0ED /* Vendor/Stella2014/libretro-common/encodings/encoding_utf.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/encodings/encoding_utf.c"; sourceTree = SOURCE_ROOT; };
+		8255C96E5D4707B4956CFCCD /* Vendor/Stella2014/stella/src/emucore/Serializer.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Serializer.cxx; sourceTree = SOURCE_ROOT; };
+		83DC6BA382CF8BC8F035090C /* Vendor/Stella2014/stella/src/emucore/CartDF.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartDF.cxx; sourceTree = SOURCE_ROOT; };
+		84E1C7D2DC08C3ACB86A375D /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartWD.cxx; sourceTree = SOURCE_ROOT; };
+		887051DD671C1D1B38DE9831 /* Vendor/Stella2014/stella/src/emucore/Joystick.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Joystick.cxx; sourceTree = SOURCE_ROOT; };
+		8A4E11075325B0D1D58DB6BF /* DuoArcadeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DuoArcadeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AF84291DCDB7C8043A5CAD1 /* Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx; sourceTree = SOURCE_ROOT; };
+		8B57BCC01A6BE1731109EE8E /* Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx; sourceTree = SOURCE_ROOT; };
+		8B5E4246902C940EF0C5E1B8 /* Vendor/Stella2014/stella/src/emucore/KidVid.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/KidVid.cxx; sourceTree = SOURCE_ROOT; };
+		8BDE3541E3A7338D675B81E5 /* Vendor/Stella2014/stella/src/emucore/Keyboard.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Keyboard.cxx; sourceTree = SOURCE_ROOT; };
+		8C3EF76BEC78BCEB08BA35D9 /* Vendor/Stella2014/stella/src/emucore/Thumbulator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Vendor/Stella2014/stella/src/emucore/Thumbulator.c; sourceTree = SOURCE_ROOT; };
+		8CCD94E0BC99414C21888696 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx; sourceTree = SOURCE_ROOT; };
+		8E9A02104FA5B1D30D164D55 /* Vendor/Stella2014/stella/src/emucore/Genesis.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Genesis.cxx; sourceTree = SOURCE_ROOT; };
+		91828683BAA2E024359D2BFC /* Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx; sourceTree = SOURCE_ROOT; };
+		91917AB3D55A3B8702DF440F /* Vendor/Stella2014/libretro-common/file/file_path_io.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/file/file_path_io.c"; sourceTree = SOURCE_ROOT; };
+		9973337179CE576C38AC1ECC /* Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx; sourceTree = SOURCE_ROOT; };
+		99BC1D4E9D10C61D2D44D6F1 /* Vendor/Stella2014/stella/src/emucore/AtariVox.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/AtariVox.cxx; sourceTree = SOURCE_ROOT; };
+		9B171F9CF35A9461CA363276 /* Vendor/Stella2014/stella/src/emucore/System.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/System.cxx; sourceTree = SOURCE_ROOT; };
+		9B6E08E97B7700E01504AE09 /* Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx; sourceTree = SOURCE_ROOT; };
+		A084905A53D8D6747D46203C /* Vendor/Stella2014/stella/src/common/Sound.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/common/Sound.cxx; sourceTree = SOURCE_ROOT; };
+		A0E44C5B477C64F52FBB56DC /* Vendor/Stella2014/stella/src/emucore/CartMC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartMC.cxx; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000010 /* DuoArcade.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoArcade.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000031 /* DuoArcadeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcadeApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000032 /* CabinetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CabinetView.swift; sourceTree = "<group>"; };
+		A10000000000000000000033 /* ControlDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlDeck.swift; sourceTree = "<group>"; };
+		A10000000000000000000034 /* GameScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreen.swift; sourceTree = "<group>"; };
+		A10000000000000000000035 /* ArcadeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeModel.swift; sourceTree = "<group>"; };
+		A10000000000000000000036 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000037 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1E5F4C9862EBDF18F12ACE5 /* Vendor/Stella2014/stella/src/emucore/MD5.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/MD5.cxx; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000001 /* License.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = License.txt; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000002 /* COPYRIGHT.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYRIGHT.txt; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000003 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdPartyNotices.txt; sourceTree = SOURCE_ROOT; };
+		A3C4F661C194A1E44A83F638 /* Vendor/Stella2014/libretro-common/compat/compat_posix_string.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/compat_posix_string.c"; sourceTree = SOURCE_ROOT; };
+		A3FA71C38E411655E31D839B /* Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx; sourceTree = SOURCE_ROOT; };
+		A5D43DC23E501F3FED590489 /* Vendor/Stella2014/stella/src/emucore/CartF6.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF6.cxx; sourceTree = SOURCE_ROOT; };
+		A6B55E8522C564B151855AF0 /* Vendor/Stella2014/stella/src/emucore/CartGL.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartGL.cxx; sourceTree = SOURCE_ROOT; };
+		A7C816EBBACD8789BDF2E4D9 /* Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx; sourceTree = SOURCE_ROOT; };
+		ACC57801FB008B9E673AA60E /* Vendor/Stella2014/libretro-common/time/rtime.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/time/rtime.c"; sourceTree = SOURCE_ROOT; };
+		AE2EEF256F70B1CD39799A3A /* Vendor/Stella2014/stella/src/emucore/M6532.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/M6532.cxx; sourceTree = SOURCE_ROOT; };
+		AFC0D13796A95AB4A1F7BF42 /* Vendor/Stella2014/stella/src/emucore/CartCM.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartCM.cxx; sourceTree = SOURCE_ROOT; };
+		B106E82DDCE1AE483226D576 /* Vendor/Stella2014/stella/src/emucore/Props.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Props.cxx; sourceTree = SOURCE_ROOT; };
+		B66B057F4D80EBFC48626E16 /* Vendor/Stella2014/stella/src/emucore/CartBF.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartBF.cxx; sourceTree = SOURCE_ROOT; };
+		B80E651EB01767FE7402AA6A /* Vendor/Stella2014/stella/src/emucore/CartSB.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartSB.cxx; sourceTree = SOURCE_ROOT; };
+		BC3F0716E018FF23F33D8BF2 /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx; sourceTree = SOURCE_ROOT; };
+		C35FD3DC1956DDF1B81B8989 /* Vendor/Stella2014/stella/src/emucore/CartX07.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartX07.cxx; sourceTree = SOURCE_ROOT; };
+		C44A6BF85319FBB33015E91A /* Vendor/Stella2014/stella/src/emucore/Booster.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Booster.cxx; sourceTree = SOURCE_ROOT; };
+		C4B2FC1FAF272B798C45375D /* Vendor/Stella2014/stella/src/emucore/Cart.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart.cxx; sourceTree = SOURCE_ROOT; };
+		C4EE018FDB413E6662D2C9B0 /* Vendor/Stella2014/stella/src/emucore/CartCTY.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartCTY.cxx; sourceTree = SOURCE_ROOT; };
+		C510327B99E4B9FF734781E6 /* Vendor/Stella2014/stella/src/emucore/Cart3F.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart3F.cxx; sourceTree = SOURCE_ROOT; };
+		C62E54AB6EE7BA6D15AB6AB0 /* Vendor/Stella2014/stella/src/emucore/QuadTari.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/QuadTari.cxx; sourceTree = SOURCE_ROOT; };
+		C7E48B42975502DB117BFE2D /* Vendor/Stella2014/stella/src/emucore/Control.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Control.cxx; sourceTree = SOURCE_ROOT; };
+		CB5540F6AE910C074A48DC6B /* Vendor/Stella2014/stella/src/emucore/CartDPC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartDPC.cxx; sourceTree = SOURCE_ROOT; };
+		D074C179B379E476197CCA4B /* Vendor/Stella2014/stella/src/emucore/Cart4K.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart4K.cxx; sourceTree = SOURCE_ROOT; };
+		D121F9CB82D3E1BEDA3229F5 /* Vendor/Stella2014/stella/src/emucore/TIATables.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/TIATables.cxx; sourceTree = SOURCE_ROOT; };
+		D261C5FA44EA9D8A18556228 /* Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx; sourceTree = SOURCE_ROOT; };
+		D27ECF4C493CECD4F0D866CC /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartFE.cxx; sourceTree = SOURCE_ROOT; };
+		D38B3DDDE6E8AD058A364BA2 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartE0.cxx; sourceTree = SOURCE_ROOT; };
+		D585AF26891C731D6B3F7F26 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/MindLink.cxx; sourceTree = SOURCE_ROOT; };
+		D590FF5A02A9CDB8860A81CC /* Vendor/Stella2014/stella/src/emucore/Switches.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Switches.cxx; sourceTree = SOURCE_ROOT; };
+		D7DA2D9F7363B65957B9A97A /* Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c"; sourceTree = SOURCE_ROOT; };
+		DDCA801C968E73FFA6B99D55 /* Vendor/Stella2014/stella/src/emucore/CartUA.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartUA.cxx; sourceTree = SOURCE_ROOT; };
+		E077E7790A4BC074EB39CD27 /* Vendor/Stella2014/stella/src/emucore/Random.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Random.cxx; sourceTree = SOURCE_ROOT; };
+		E52608A4A15EB342ABABA6A4 /* Vendor/Stella2014/stella/src/emucore/CartARM.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartARM.cxx; sourceTree = SOURCE_ROOT; };
+		EA37E90E23FE03276A4B3C41 /* Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx; sourceTree = SOURCE_ROOT; };
+		F5D79CCACCB0DB37A2558076 /* Vendor/Stella2014/libretro.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/libretro.cxx; sourceTree = SOURCE_ROOT; };
+		F79CCECB94BA36C057D5B7F7 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartAR.cxx; sourceTree = SOURCE_ROOT; };
+		F7D86C293023B3161012D50B /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/fopen_utf8.c"; sourceTree = SOURCE_ROOT; };
+		FBCA16EF5DFE0D494E4D0D30 /* DuoArcadeTests/AtariEmulatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcadeTests/AtariEmulatorTests.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		19C07E8BF769E40120F8AF29 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000003 /* ThirdPartyNotices.txt */,
+				A20000000000000000000002 /* COPYRIGHT.txt */,
+				A20000000000000000000001 /* License.txt */,
+				EAAE789B36D1E7B06384C6B8 /* Tests */,
+				A3CB1E7F93785450756D13F2 /* Atari 2600 */,
+				A10000000000000000000013 /* DuoArcade */,
+				A10000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000010 /* DuoArcade.app */,
+				8A4E11075325B0D1D58DB6BF /* DuoArcadeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000013 /* DuoArcade */ = {
+			isa = PBXGroup;
+			children = (
+				538172622E88789B43EBDD3A /* UI/RetroMenuPanel.swift */,
+				A10000000000000000000031 /* DuoArcadeApp.swift */,
+				A10000000000000000000032 /* CabinetView.swift */,
+				A10000000000000000000033 /* ControlDeck.swift */,
+				A10000000000000000000034 /* GameScreen.swift */,
+				A10000000000000000000035 /* ArcadeModel.swift */,
+				A10000000000000000000036 /* Assets.xcassets */,
+				A10000000000000000000037 /* Info.plist */,
+			);
+			path = DuoArcade;
+			sourceTree = "<group>";
+		};
+		A3CB1E7F93785450756D13F2 /* Atari 2600 */ = {
+			isa = PBXGroup;
+			children = (
+				360D51F57ED6EADEDE4A5C12 /* Vendor/Stella2014/stella/src/common/Base.cxx */,
+				A084905A53D8D6747D46203C /* Vendor/Stella2014/stella/src/common/Sound.cxx */,
+				99BC1D4E9D10C61D2D44D6F1 /* Vendor/Stella2014/stella/src/emucore/AtariVox.cxx */,
+				C44A6BF85319FBB33015E91A /* Vendor/Stella2014/stella/src/emucore/Booster.cxx */,
+				C4B2FC1FAF272B798C45375D /* Vendor/Stella2014/stella/src/emucore/Cart.cxx */,
+				E52608A4A15EB342ABABA6A4 /* Vendor/Stella2014/stella/src/emucore/CartARM.cxx */,
+				28771171EBD57BF8C4B33E47 /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx */,
+				5EA2DA65AF503EA35932D457 /* Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx */,
+				60A0B5C318A8F4F97FA22D49 /* Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx */,
+				84E1C7D2DC08C3ACB86A375D /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx */,
+				606DA7E1031F1E64F41F0A45 /* Vendor/Stella2014/stella/src/emucore/Cart2K.cxx */,
+				4C3C7CA9AB602CA4BD9459EF /* Vendor/Stella2014/stella/src/emucore/Cart3E.cxx */,
+				A3FA71C38E411655E31D839B /* Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx */,
+				8B57BCC01A6BE1731109EE8E /* Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx */,
+				C510327B99E4B9FF734781E6 /* Vendor/Stella2014/stella/src/emucore/Cart3F.cxx */,
+				2BB243CF417FC505EE18BBD9 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx */,
+				D074C179B379E476197CCA4B /* Vendor/Stella2014/stella/src/emucore/Cart4K.cxx */,
+				8AF84291DCDB7C8043A5CAD1 /* Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx */,
+				F79CCECB94BA36C057D5B7F7 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx */,
+				B66B057F4D80EBFC48626E16 /* Vendor/Stella2014/stella/src/emucore/CartBF.cxx */,
+				D261C5FA44EA9D8A18556228 /* Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx */,
+				7A0A5BAF8307CD5A2DC95DC3 /* Vendor/Stella2014/stella/src/emucore/CartBUS.cxx */,
+				66EC9245DDA5DA047F391B95 /* Vendor/Stella2014/stella/src/emucore/CartCDF.cxx */,
+				AFC0D13796A95AB4A1F7BF42 /* Vendor/Stella2014/stella/src/emucore/CartCM.cxx */,
+				C4EE018FDB413E6662D2C9B0 /* Vendor/Stella2014/stella/src/emucore/CartCTY.cxx */,
+				50D5DEB467A5E971DC6887ED /* Vendor/Stella2014/stella/src/emucore/CartCV.cxx */,
+				83DC6BA382CF8BC8F035090C /* Vendor/Stella2014/stella/src/emucore/CartDF.cxx */,
+				5AA672B82FBB8263763FAB24 /* Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx */,
+				CB5540F6AE910C074A48DC6B /* Vendor/Stella2014/stella/src/emucore/CartDPC.cxx */,
+				BC3F0716E018FF23F33D8BF2 /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx */,
+				D38B3DDDE6E8AD058A364BA2 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx */,
+				7FCAEFF0091DC5265E8D56F4 /* Vendor/Stella2014/stella/src/emucore/CartE7.cxx */,
+				0291D71582202076F0C6A8D3 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx */,
+				73F5A5D48EE876643705F66C /* Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx */,
+				8CCD94E0BC99414C21888696 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx */,
+				386362E3708BA6756F27A2C2 /* Vendor/Stella2014/stella/src/emucore/CartF0.cxx */,
+				4AEDC26877DB98B0FB4C1DF7 /* Vendor/Stella2014/stella/src/emucore/CartF4.cxx */,
+				91828683BAA2E024359D2BFC /* Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx */,
+				A5D43DC23E501F3FED590489 /* Vendor/Stella2014/stella/src/emucore/CartF6.cxx */,
+				9B6E08E97B7700E01504AE09 /* Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx */,
+				36AAB353F6252BD361DB0CE3 /* Vendor/Stella2014/stella/src/emucore/CartF8.cxx */,
+				A7C816EBBACD8789BDF2E4D9 /* Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx */,
+				1855B5EFC822CD58FFA9C380 /* Vendor/Stella2014/stella/src/emucore/CartFA.cxx */,
+				75652D4FA855ADDD54629FB9 /* Vendor/Stella2014/stella/src/emucore/CartFA2.cxx */,
+				153D96B0911B3BB1B7A2238E /* Vendor/Stella2014/stella/src/emucore/CartFC.cxx */,
+				D27ECF4C493CECD4F0D866CC /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx */,
+				A6B55E8522C564B151855AF0 /* Vendor/Stella2014/stella/src/emucore/CartGL.cxx */,
+				A0E44C5B477C64F52FBB56DC /* Vendor/Stella2014/stella/src/emucore/CartMC.cxx */,
+				454CD0CBF72B945E277280B0 /* Vendor/Stella2014/stella/src/emucore/CartMDM.cxx */,
+				644B47106388DC13D5D9B09B /* Vendor/Stella2014/stella/src/emucore/CartMVC.cxx */,
+				B80E651EB01767FE7402AA6A /* Vendor/Stella2014/stella/src/emucore/CartSB.cxx */,
+				EA37E90E23FE03276A4B3C41 /* Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx */,
+				DDCA801C968E73FFA6B99D55 /* Vendor/Stella2014/stella/src/emucore/CartUA.cxx */,
+				C35FD3DC1956DDF1B81B8989 /* Vendor/Stella2014/stella/src/emucore/CartX07.cxx */,
+				3B2F6364ED0645CAE49149C6 /* Vendor/Stella2014/stella/src/emucore/CompuMate.cxx */,
+				67E5D9BDB742511991BA1FA7 /* Vendor/Stella2014/stella/src/emucore/Console.cxx */,
+				C7E48B42975502DB117BFE2D /* Vendor/Stella2014/stella/src/emucore/Control.cxx */,
+				03EA707149354CA2B34D7952 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx */,
+				8E9A02104FA5B1D30D164D55 /* Vendor/Stella2014/stella/src/emucore/Genesis.cxx */,
+				887051DD671C1D1B38DE9831 /* Vendor/Stella2014/stella/src/emucore/Joystick.cxx */,
+				8BDE3541E3A7338D675B81E5 /* Vendor/Stella2014/stella/src/emucore/Keyboard.cxx */,
+				8B5E4246902C940EF0C5E1B8 /* Vendor/Stella2014/stella/src/emucore/KidVid.cxx */,
+				7AEE731983958E6574D55F49 /* Vendor/Stella2014/stella/src/emucore/M6502.cxx */,
+				AE2EEF256F70B1CD39799A3A /* Vendor/Stella2014/stella/src/emucore/M6532.cxx */,
+				A1E5F4C9862EBDF18F12ACE5 /* Vendor/Stella2014/stella/src/emucore/MD5.cxx */,
+				D585AF26891C731D6B3F7F26 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx */,
+				9973337179CE576C38AC1ECC /* Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx */,
+				6D7F495335DB1D0495E59D13 /* Vendor/Stella2014/stella/src/emucore/NullDev.cxx */,
+				23CEF6DB6D9EA4D5421D1F75 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx */,
+				C62E54AB6EE7BA6D15AB6AB0 /* Vendor/Stella2014/stella/src/emucore/QuadTari.cxx */,
+				B106E82DDCE1AE483226D576 /* Vendor/Stella2014/stella/src/emucore/Props.cxx */,
+				523F77B0AC06E22545B7E94F /* Vendor/Stella2014/stella/src/emucore/PropsSet.cxx */,
+				E077E7790A4BC074EB39CD27 /* Vendor/Stella2014/stella/src/emucore/Random.cxx */,
+				35C5A9552FDE8D378CCF18A1 /* Vendor/Stella2014/stella/src/emucore/SaveKey.cxx */,
+				8255C96E5D4707B4956CFCCD /* Vendor/Stella2014/stella/src/emucore/Serializer.cxx */,
+				0611B98A0D0A093A3F1CA451 /* Vendor/Stella2014/stella/src/emucore/Settings.cxx */,
+				04B99DB5519FA6B74E2A1B71 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx */,
+				D590FF5A02A9CDB8860A81CC /* Vendor/Stella2014/stella/src/emucore/Switches.cxx */,
+				9B171F9CF35A9461CA363276 /* Vendor/Stella2014/stella/src/emucore/System.cxx */,
+				55215BAEED953C2C3969C4FB /* Vendor/Stella2014/stella/src/emucore/TIA.cxx */,
+				81A4FE7B9E8B89DD341D6E5B /* Vendor/Stella2014/stella/src/emucore/TIASnd.cxx */,
+				D121F9CB82D3E1BEDA3229F5 /* Vendor/Stella2014/stella/src/emucore/TIATables.cxx */,
+				5DE50B142B5906C8EA87E0DD /* Vendor/Stella2014/stella/src/emucore/TrackBall.cxx */,
+				F5D79CCACCB0DB37A2558076 /* Vendor/Stella2014/libretro.cxx */,
+				8C3EF76BEC78BCEB08BA35D9 /* Vendor/Stella2014/stella/src/emucore/Thumbulator.c */,
+				A3C4F661C194A1E44A83F638 /* Vendor/Stella2014/libretro-common/compat/compat_posix_string.c */,
+				D7DA2D9F7363B65957B9A97A /* Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c */,
+				5A734BC4E581662AFBCB4B20 /* Vendor/Stella2014/libretro-common/compat/compat_snprintf.c */,
+				4747789D42652F811AAAA751 /* Vendor/Stella2014/libretro-common/compat/compat_strl.c */,
+				F7D86C293023B3161012D50B /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c */,
+				821864B5980D42A7C95BC0ED /* Vendor/Stella2014/libretro-common/encodings/encoding_utf.c */,
+				2BFFA92AC1105E9E0702C72E /* Vendor/Stella2014/libretro-common/file/file_path.c */,
+				91917AB3D55A3B8702DF440F /* Vendor/Stella2014/libretro-common/file/file_path_io.c */,
+				ACC57801FB008B9E673AA60E /* Vendor/Stella2014/libretro-common/time/rtime.c */,
+				7EBFC4CF57DDAB8571F5211B /* Vendor/Stella2014/libretro-common/streams/file_stream.c */,
+				81C4822E86C6A28BAB201287 /* Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c */,
+				66DACDA304772C2C79912E38 /* Vendor/Stella2014/libretro-common/string/stdstring.c */,
+				76C0DF084CBA1F6B71116683 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c */,
+				32FB502840CFF9EF56845451 /* DuoArcade/Emulation/AtariBridge.cpp */,
+				24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */,
+				7FEADFA4BC0773981FD0F104 /* DuoArcade/Emulation/AtariScreen.swift */,
+				1E14354742EA4FCDDCC8B4E8 /* DuoArcade/Emulation/DuoColorTest.a26 */,
+				527A0B018C3949AFE288FCE1 /* DuoArcade/Emulation/StellaLicense.txt */,
+			);
+			name = "Atari 2600";
+			sourceTree = "<group>";
+		};
+		EAAE789B36D1E7B06384C6B8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FBCA16EF5DFE0D494E4D0D30 /* DuoArcadeTests/AtariEmulatorTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6008F3CF0339E88554FA2A5B /* DuoArcadeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D52A0EF1A45D37BC7A401350 /* Build configuration list for PBXNativeTarget "DuoArcadeTests" */;
+			buildPhases = (
+				F43B51310783CA3D5D8D9114 /* Sources */,
+				19C07E8BF769E40120F8AF29 /* Frameworks */,
+				8D1274F03BEAF585DCC460C9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5B069F724C128CACD22BFFD7 /* PBXTargetDependency */,
+			);
+			name = DuoArcadeTests;
+			productName = DuoArcadeTests;
+			productReference = 8A4E11075325B0D1D58DB6BF /* DuoArcadeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A10000000000000000000002 /* DuoArcade */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000006 /* Build configuration list for PBXNativeTarget "DuoArcade" */;
+			buildPhases = (
+				A10000000000000000000007 /* Sources */,
+				A10000000000000000000008 /* Frameworks */,
+				A10000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuoArcade;
+			productName = DuoArcade;
+			productReference = A10000000000000000000010 /* DuoArcade.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000003 /* Build configuration list for PBXProject "DuoArcade" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000004;
+			productRefGroup = A10000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002 /* DuoArcade */,
+				6008F3CF0339E88554FA2A5B /* DuoArcadeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8D1274F03BEAF585DCC460C9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000013 /* ThirdPartyNotices.txt in Resources */,
+				A20000000000000000000012 /* COPYRIGHT.txt in Resources */,
+				A20000000000000000000011 /* License.txt in Resources */,
+				BB1D64F53004E234B61D98A8 /* DuoArcade/Emulation/DuoColorTest.a26 in Resources */,
+				3316FB0CC794674D262DAD85 /* DuoArcade/Emulation/StellaLicense.txt in Resources */,
+				A10000000000000000000026 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F21A367340242C42960BDA6D /* UI/RetroMenuPanel.swift in Sources */,
+				772EA5C8D6CD74AB79530684 /* Vendor/Stella2014/stella/src/common/Base.cxx in Sources */,
+				82D94481A78367B7D1EC884E /* Vendor/Stella2014/stella/src/common/Sound.cxx in Sources */,
+				E9927DC8423F6F0B43479332 /* Vendor/Stella2014/stella/src/emucore/AtariVox.cxx in Sources */,
+				2418728484DA9E71938EA7E6 /* Vendor/Stella2014/stella/src/emucore/Booster.cxx in Sources */,
+				FE75F9AF5AFEE3DA7A609750 /* Vendor/Stella2014/stella/src/emucore/Cart.cxx in Sources */,
+				D014EA46FE29F7E1B9804631 /* Vendor/Stella2014/stella/src/emucore/CartARM.cxx in Sources */,
+				02946C4BEEDD033C4275BF0C /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx in Sources */,
+				FBCE0B0558A611093B6175FF /* Vendor/Stella2014/stella/src/emucore/Cart0FA0.cxx in Sources */,
+				CD6C0EB8CE20C09A0013FE99 /* Vendor/Stella2014/stella/src/emucore/Cart03E0.cxx in Sources */,
+				6E8E58E038D62ABCE8ACABAC /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx in Sources */,
+				843667CD74D91D51C19EFB28 /* Vendor/Stella2014/stella/src/emucore/Cart2K.cxx in Sources */,
+				61814F9965D3B46788D4E0BB /* Vendor/Stella2014/stella/src/emucore/Cart3E.cxx in Sources */,
+				225C065BF8C482CCB046AACC /* Vendor/Stella2014/stella/src/emucore/Cart3EX.cxx in Sources */,
+				DCA6CA05E8D410D85DF034E8 /* Vendor/Stella2014/stella/src/emucore/Cart3EPlus.cxx in Sources */,
+				82B8B5BF0A46DF6E139A1144 /* Vendor/Stella2014/stella/src/emucore/Cart3F.cxx in Sources */,
+				08321C3149E7D7E54774AEE8 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx in Sources */,
+				14C2C9D0D41B35E7D7C1E7B5 /* Vendor/Stella2014/stella/src/emucore/Cart4K.cxx in Sources */,
+				7D9E54B029C31BD3BAA0BDEC /* Vendor/Stella2014/stella/src/emucore/Cart4KSC.cxx in Sources */,
+				61513461415A7DD2CD8D2180 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx in Sources */,
+				603C92879A8F54603B126E9A /* Vendor/Stella2014/stella/src/emucore/CartBF.cxx in Sources */,
+				2715EFF1205232B8D5AF0F91 /* Vendor/Stella2014/stella/src/emucore/CartBFSC.cxx in Sources */,
+				43BED3E00AB5D8ECD48243B9 /* Vendor/Stella2014/stella/src/emucore/CartBUS.cxx in Sources */,
+				3990C92ACFBAC6491A52AFF1 /* Vendor/Stella2014/stella/src/emucore/CartCDF.cxx in Sources */,
+				1D62F52C098107EA4D445312 /* Vendor/Stella2014/stella/src/emucore/CartCM.cxx in Sources */,
+				54150B779315E114AB708BF6 /* Vendor/Stella2014/stella/src/emucore/CartCTY.cxx in Sources */,
+				5D3C8137A1CEC921766FD2EE /* Vendor/Stella2014/stella/src/emucore/CartCV.cxx in Sources */,
+				AB400E33D32378C610D43DA3 /* Vendor/Stella2014/stella/src/emucore/CartDF.cxx in Sources */,
+				CD741E5B0F3C154B0773AB16 /* Vendor/Stella2014/stella/src/emucore/CartDFSC.cxx in Sources */,
+				EA72799411F9A6D5D89C1199 /* Vendor/Stella2014/stella/src/emucore/CartDPC.cxx in Sources */,
+				079D6465FAE3BDB7205F080F /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx in Sources */,
+				FEFE4FB3875250CC468EA938 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx in Sources */,
+				FC3A9674611A20788C6D9E0C /* Vendor/Stella2014/stella/src/emucore/CartE7.cxx in Sources */,
+				543ED5187BC256ADCDC5DB62 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx in Sources */,
+				7E1691BCE65E0A0FD517D1E8 /* Vendor/Stella2014/stella/src/emucore/CartEnhanced.cxx in Sources */,
+				FDA83595A8DF219D8CC545B3 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx in Sources */,
+				73BDDFEC381666BC75259DD3 /* Vendor/Stella2014/stella/src/emucore/CartF0.cxx in Sources */,
+				5F5DF2BB77EA810568E1C94E /* Vendor/Stella2014/stella/src/emucore/CartF4.cxx in Sources */,
+				8861544A421918D09C57A90B /* Vendor/Stella2014/stella/src/emucore/CartF4SC.cxx in Sources */,
+				610FF456BC06842C4C5809A7 /* Vendor/Stella2014/stella/src/emucore/CartF6.cxx in Sources */,
+				6008115FB49117DB36361A3F /* Vendor/Stella2014/stella/src/emucore/CartF6SC.cxx in Sources */,
+				1DDF87131F164272D8ADE162 /* Vendor/Stella2014/stella/src/emucore/CartF8.cxx in Sources */,
+				553DB9693C47D6D3ADA43B46 /* Vendor/Stella2014/stella/src/emucore/CartF8SC.cxx in Sources */,
+				7413BB5B8A217620B594A6E2 /* Vendor/Stella2014/stella/src/emucore/CartFA.cxx in Sources */,
+				C93AF73FEF52666B58F1F199 /* Vendor/Stella2014/stella/src/emucore/CartFA2.cxx in Sources */,
+				18F2ADDC8E9CAB94BC5851B1 /* Vendor/Stella2014/stella/src/emucore/CartFC.cxx in Sources */,
+				6D5C1D20BC5686E38F5B1585 /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx in Sources */,
+				127214726DF79E99E91FD09D /* Vendor/Stella2014/stella/src/emucore/CartGL.cxx in Sources */,
+				7C4672D5CE780147AF3EDC4C /* Vendor/Stella2014/stella/src/emucore/CartMC.cxx in Sources */,
+				753C4D1223D5EEC20FC8B3A5 /* Vendor/Stella2014/stella/src/emucore/CartMDM.cxx in Sources */,
+				34F863746ECDFA5F49A73CC0 /* Vendor/Stella2014/stella/src/emucore/CartMVC.cxx in Sources */,
+				FAD94DB67716674B732127FE /* Vendor/Stella2014/stella/src/emucore/CartSB.cxx in Sources */,
+				2C7BE1B146B0179A97CEDD83 /* Vendor/Stella2014/stella/src/emucore/CartTVBoy.cxx in Sources */,
+				E79A3638C8AA193651B66611 /* Vendor/Stella2014/stella/src/emucore/CartUA.cxx in Sources */,
+				126215F4E231D8C2D3D946E6 /* Vendor/Stella2014/stella/src/emucore/CartX07.cxx in Sources */,
+				C9C07E3D2561C3314604CBE8 /* Vendor/Stella2014/stella/src/emucore/CompuMate.cxx in Sources */,
+				CE5BD674BCC40086ADA7DACB /* Vendor/Stella2014/stella/src/emucore/Console.cxx in Sources */,
+				A14CDDBE479DA0194085AB9E /* Vendor/Stella2014/stella/src/emucore/Control.cxx in Sources */,
+				6E420785F926FDEE2D187908 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx in Sources */,
+				EBDE4379B3FDCFE74F7387FA /* Vendor/Stella2014/stella/src/emucore/Genesis.cxx in Sources */,
+				D1F4AE1D786095BCDF0B66B3 /* Vendor/Stella2014/stella/src/emucore/Joystick.cxx in Sources */,
+				EBD45975985DBF42223B9500 /* Vendor/Stella2014/stella/src/emucore/Keyboard.cxx in Sources */,
+				B094EB77EE0767679A75E585 /* Vendor/Stella2014/stella/src/emucore/KidVid.cxx in Sources */,
+				7CB0D660CF94621A47BD8412 /* Vendor/Stella2014/stella/src/emucore/M6502.cxx in Sources */,
+				2E9B29EE08F160C5F1245D4C /* Vendor/Stella2014/stella/src/emucore/M6532.cxx in Sources */,
+				8EBDB1B8F1D868605CD07B2B /* Vendor/Stella2014/stella/src/emucore/MD5.cxx in Sources */,
+				6241213D510676CD0E22B8C6 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx in Sources */,
+				75B50AAFAF27AEE1C002A4B0 /* Vendor/Stella2014/stella/src/emucore/MT24LC256.cxx in Sources */,
+				918E4EF5F8E88541DD1F8CD6 /* Vendor/Stella2014/stella/src/emucore/NullDev.cxx in Sources */,
+				A45AFCABCABD1A272A4C5D33 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx in Sources */,
+				D4ADCCCE52E047698B745009 /* Vendor/Stella2014/stella/src/emucore/QuadTari.cxx in Sources */,
+				85B02B9E36DAEEE53B608EA9 /* Vendor/Stella2014/stella/src/emucore/Props.cxx in Sources */,
+				09E973A9EF180BDDACBD91AA /* Vendor/Stella2014/stella/src/emucore/PropsSet.cxx in Sources */,
+				ECEB976848DF0DFDBD26FC87 /* Vendor/Stella2014/stella/src/emucore/Random.cxx in Sources */,
+				1665F71667B4D24B8F7CD43D /* Vendor/Stella2014/stella/src/emucore/SaveKey.cxx in Sources */,
+				29AA5643ADEB1D5CED8580D4 /* Vendor/Stella2014/stella/src/emucore/Serializer.cxx in Sources */,
+				75A5879211E8B6FEA21A04A4 /* Vendor/Stella2014/stella/src/emucore/Settings.cxx in Sources */,
+				48B3C0C166DE1618B63A9156 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx in Sources */,
+				8AAD2BBE7A1A18CED98F35C7 /* Vendor/Stella2014/stella/src/emucore/Switches.cxx in Sources */,
+				2BC82C769903104279093707 /* Vendor/Stella2014/stella/src/emucore/System.cxx in Sources */,
+				62931CF2101DEB055739B419 /* Vendor/Stella2014/stella/src/emucore/TIA.cxx in Sources */,
+				5F0E879BC2FA7CC64F239B12 /* Vendor/Stella2014/stella/src/emucore/TIASnd.cxx in Sources */,
+				7CC98D331F0EAB11BBE6E470 /* Vendor/Stella2014/stella/src/emucore/TIATables.cxx in Sources */,
+				116288D64C8B022181CE8D34 /* Vendor/Stella2014/stella/src/emucore/TrackBall.cxx in Sources */,
+				E1003566F226D90869EB2890 /* Vendor/Stella2014/libretro.cxx in Sources */,
+				B7DFF9949072F5B95348804F /* Vendor/Stella2014/stella/src/emucore/Thumbulator.c in Sources */,
+				E00FEF93F6B0315163979560 /* Vendor/Stella2014/libretro-common/compat/compat_posix_string.c in Sources */,
+				C8EAD5BC647A0D8626BE259C /* Vendor/Stella2014/libretro-common/compat/compat_strcasestr.c in Sources */,
+				5B1D01456D4547A0D7F070A9 /* Vendor/Stella2014/libretro-common/compat/compat_snprintf.c in Sources */,
+				70DDC693271A69AA1689C930 /* Vendor/Stella2014/libretro-common/compat/compat_strl.c in Sources */,
+				7AE9CB44224D317CF594B947 /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c in Sources */,
+				90CDDAE432111B51FA6D1575 /* Vendor/Stella2014/libretro-common/encodings/encoding_utf.c in Sources */,
+				C002CBD2756823DA087CFD56 /* Vendor/Stella2014/libretro-common/file/file_path.c in Sources */,
+				2F69760D09B26C8423C80162 /* Vendor/Stella2014/libretro-common/file/file_path_io.c in Sources */,
+				E04ED0B734459046D8B39515 /* Vendor/Stella2014/libretro-common/time/rtime.c in Sources */,
+				7A5CD1B7108E17B54A1A1977 /* Vendor/Stella2014/libretro-common/streams/file_stream.c in Sources */,
+				B79FD8AFA0AB92172E6957A3 /* Vendor/Stella2014/libretro-common/streams/file_stream_transforms.c in Sources */,
+				82BB3EC211D966D2ABDF2FD3 /* Vendor/Stella2014/libretro-common/string/stdstring.c in Sources */,
+				13A083FCDAB81E85B157C016 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c in Sources */,
+				2720435C30D0E721E4B0524D /* DuoArcade/Emulation/AtariBridge.cpp in Sources */,
+				6D050244ECCBB5CD7C848C85 /* DuoArcade/Emulation/AtariEmulator.swift in Sources */,
+				877CEC88C73484CEA301D7C0 /* DuoArcade/Emulation/AtariScreen.swift in Sources */,
+				A10000000000000000000021 /* DuoArcadeApp.swift in Sources */,
+				A10000000000000000000022 /* CabinetView.swift in Sources */,
+				A10000000000000000000023 /* ControlDeck.swift in Sources */,
+				A10000000000000000000024 /* GameScreen.swift in Sources */,
+				A10000000000000000000025 /* ArcadeModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F43B51310783CA3D5D8D9114 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0F61FD657814033356C1A7D /* DuoArcadeTests/AtariEmulatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5B069F724C128CACD22BFFD7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000002 /* DuoArcade */;
+			targetProxy = F6B3DEA84CA311C15B2B0E54 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0526DD7897DB14DD2A9FEEE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmoran.DuoArcadeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "DuoArcade/DuoArcade-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DuoArcade.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DuoArcade";
+			};
+			name = Release;
+		};
+		896E5369DFB0D926D52A0CCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmoran.DuoArcadeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "DuoArcade/DuoArcade-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DuoArcade.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DuoArcade";
+			};
+			name = Debug;
+		};
+		A10000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A10000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 25M9266LN7;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"__LIBRETRO__=1",
+					"THUMB_SUPPORT=1",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/Stella2014",
+					"$(SRCROOT)/Vendor/Stella2014/stella",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src",
+					"$(SRCROOT)/Vendor/Stella2014/stella/stubs",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/emucore",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/common",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/gui",
+					"$(SRCROOT)/Vendor/Stella2014/libretro-common/include",
+				);
+				INFOPLIST_FILE = DuoArcade/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmoran.2600arcade;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "DuoArcade/DuoArcade-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 25M9266LN7;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"__LIBRETRO__=1",
+					"THUMB_SUPPORT=1",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/Stella2014",
+					"$(SRCROOT)/Vendor/Stella2014/stella",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src",
+					"$(SRCROOT)/Vendor/Stella2014/stella/stubs",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/emucore",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/common",
+					"$(SRCROOT)/Vendor/Stella2014/stella/src/gui",
+					"$(SRCROOT)/Vendor/Stella2014/libretro-common/include",
+				);
+				INFOPLIST_FILE = DuoArcade/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmoran.2600arcade;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = "DuoArcade/DuoArcade-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000003 /* Build configuration list for PBXProject "DuoArcade" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000011 /* Debug */,
+				A10000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000006 /* Build configuration list for PBXNativeTarget "DuoArcade" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000014 /* Debug */,
+				A10000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D52A0EF1A45D37BC7A401350 /* Build configuration list for PBXNativeTarget "DuoArcadeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				896E5369DFB0D926D52A0CCC /* Debug */,
+				0526DD7897DB14DD2A9FEEE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}

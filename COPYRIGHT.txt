@@ -1,0 +1,20 @@
+2600 Arcade
+Copyright (C) 2026 the 2600 Arcade contributors
+
+Except for separately identified third-party components and the CC0 diagnostic
+cartridge, the original application source, frontend integration, build scripts,
+and cabinet artwork in this project are licensed under the GNU General Public
+License, version 2 (GPL-2.0-only).
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of version 2 of the GNU General Public License as published by the
+Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See License.txt for the complete license terms.
+
+Stella, libretro, and other third-party components retain their own copyright
+notices and applicable licenses. See THIRD_PARTY_NOTICES.md and
+ThirdPartyNotices.txt. The original Duo Color Test diagnostic cartridge and
+its generator are separately dedicated to the public domain under CC0 1.0.
