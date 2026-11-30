@@ -223,6 +223,125 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertTrue(model.showGames)
     }
 
+    func testFaceButtonsAreFireAndSelectReachesTheAtariSelectSwitch() throws {
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.loadDiagnostic()
+        model.playing = false
+        XCTAssertTrue(emulator.saveState())
+        func expected(_ inputs: [UInt16]) throws -> Data {
+            XCTAssertTrue(emulator.loadState())
+            for input in inputs { DA2600SetInput(input); XCTAssertTrue(DA2600Run()) }
+            return try coreState()
+        }
+        let fire = try expected([1])
+        let released = try expected([1, 0])
+        let select = try expected([1 << 2])
+        for button in ArcadeFaceButton.allCases {
+            XCTAssertTrue(emulator.loadState())
+            model.resumeLoadedGame()
+            model.faceButtonHeld(button, pressed: true)
+            let frameTime = 1 / DA2600FrameRate() + 0.000001
+            emulator.advance(0)
+            emulator.advance(frameTime)
+            XCTAssertEqual(try coreState(), fire, "\(button.rawValue) must send FIRE")
+            model.faceButtonHeld(button, pressed: false)
+            model.faceButtonAction(button)
+            emulator.advance(frameTime * 2)
+            XCTAssertEqual(try coreState(), released, "Releasing \(button.rawValue) must not send SELECT or RESET")
+            model.playing = false
+        }
+        XCTAssertTrue(emulator.loadState())
+        model.resumeLoadedGame()
+        model.consoleSelect()
+        emulator.advance(0)
+        emulator.advance(1 / DA2600FrameRate() + 0.000001)
+        XCTAssertEqual(try coreState(), select, "The SELECT utility button must send the real Atari SELECT input")
+        XCTAssertFalse(model.showGames)
+        XCTAssertFalse(model.showPauseMenu)
+        model.playing = false
+    }
+
+    func testStartPausesAndResetOnlyRunsFromOnScreenPauseMenu() throws {
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.loadDiagnostic()
+        model.playing = false
+        XCTAssertTrue(emulator.saveState())
+        DA2600SetInput(1 << 3)
+        XCTAssertTrue(DA2600Run())
+        let reset = try coreState()
+        XCTAssertTrue(emulator.loadState())
+        model.resumeLoadedGame()
+        let baseline = try coreState()
+        model.resetCurrentGame()
+        XCTAssertEqual(try coreState(), baseline, "Reset is unavailable outside its on-screen menu")
+        model.startPause()
+        XCTAssertTrue(model.showPauseMenu)
+        XCTAssertFalse(model.playing)
+        let count = emulator.frameCount
+        model.faceButtonHeld(.x, pressed: true)
+        emulator.advance(1)
+        emulator.advance(2)
+        XCTAssertEqual(emulator.frameCount, count)
+        model.move(0, vertical: 1)
+        model.move(0)
+        XCTAssertEqual(model.pauseMenu.selectedID, "pause.reset")
+        model.move(1)
+        for _ in 0..<30 { model.tick() }
+        XCTAssertTrue(model.showPauseMenu, "Holding a direction must not activate Reset")
+        model.move(0)
+        model.faceButtonAction(.x)
+        XCTAssertFalse(model.showPauseMenu)
+        XCTAssertTrue(model.playing)
+        emulator.advance(0)
+        emulator.advance(1 / DA2600FrameRate() + 0.000001)
+        XCTAssertEqual(try coreState(), reset)
+        model.playing = false
+    }
+
+    func testPauseMenuOpensSettingsAndLibraryWithJoystickAndButtons() {
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.loadDiagnostic()
+        model.startPause()
+        model.pauseMenu.focus("pause.settings")
+        model.faceButtonAction(.a)
+        XCTAssertTrue(model.showCoreSettings)
+        XCTAssertFalse(model.showPauseMenu)
+        model.faceButtonAction(.y)
+        XCTAssertFalse(model.showCoreSettings)
+        XCTAssertTrue(model.showPauseMenu, "Y mirrors B and returns to the pause menu")
+        XCTAssertFalse(model.playing)
+        model.pauseMenu.focus("pause.library")
+        model.faceButtonAction(.x)
+        XCTAssertTrue(model.showGames)
+        XCTAssertFalse(model.showPauseMenu)
+        XCTAssertFalse(model.playing)
+    }
+
+    func testReleasingHeldFireAfterStartDoesNotActivatePauseMenu() {
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.loadDiagnostic()
+        model.faceButtonHeld(.a, pressed: true)
+        model.startPause()
+        model.faceButtonHeld(.a, pressed: false)
+        model.faceButtonAction(.a)
+        XCTAssertTrue(model.showPauseMenu)
+        XCTAssertFalse(model.playing)
+        model.faceButtonHeld(.a, pressed: true)
+        model.faceButtonHeld(.a, pressed: false)
+        model.faceButtonAction(.a)
+        XCTAssertFalse(model.showPauseMenu)
+        XCTAssertTrue(model.playing, "A new press selects Resume")
+        model.playing = false
+    }
+
     func testImportPersistsCartridgeAndCanReopen() throws {
         let source = directory.appending(path: "My Test.bin")
         try diagnosticData().write(to: source)
@@ -323,7 +442,7 @@ final class AtariEmulatorTests: XCTestCase {
         model.move(-1)
         XCTAssertEqual(model.librarySelectionIndex, 2, "Import wraps left to the last game")
         model.move(0)
-        model.consoleReset()
+        model.faceButtonAction(.y)
         XCTAssertEqual(emulator.loadedCartridgeID, emulator.cartridges[1].id)
         XCTAssertFalse(model.showGames)
         XCTAssertTrue(model.playing)
@@ -332,10 +451,9 @@ final class AtariEmulatorTests: XCTestCase {
 
     func testEveryCabinetButtonSelectsImportInLibrary() {
         let actions: [(ArcadeModel) -> Void] = [
-            { $0.jump() }, // A uses this release action.
-            { $0.secondaryAction() },
-            { $0.consoleSelect() }, { $0.consoleReset() },
-            { $0.openLibrary() }, { $0.startPause() }
+            { $0.faceButtonAction(.a) }, { $0.faceButtonAction(.b) },
+            { $0.faceButtonAction(.x) }, { $0.faceButtonAction(.y) },
+            { $0.consoleSelect() }, { $0.startPause() }
         ]
         for action in actions {
             let emulator = AtariEmulator(directory: directory.appending(path: UUID().uuidString))
@@ -362,7 +480,7 @@ final class AtariEmulatorTests: XCTestCase {
         model.move(1)
         for _ in 0..<30 { model.tick() }
         XCTAssertEqual(model.librarySelectionIndex, model.settingsLibraryIndex)
-        model.consoleReset()
+        model.faceButtonAction(.x)
         XCTAssertFalse(model.playing)
         model.startPause()
         XCTAssertFalse(model.showCoreSettings)
@@ -474,10 +592,10 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "z26")
         model.jump()
         XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "standard", "A cycles the value")
-        model.consoleReset()
-        XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "z26", "Y selects the next value")
-        model.consoleSelect()
-        XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "standard", "X selects the previous value")
+        model.faceButtonAction(.x)
+        XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "z26", "X acts as another A")
+        model.move(-1)
+        XCTAssertEqual(emulator.coreSettings["stella2014_palette"], "standard", "The stick selects the previous value")
         model.move(0)
         model.settingsMenu.focus("stella2014_low_pass_filter")
         model.move(0, vertical: 1)

@@ -1,10 +1,17 @@
 import SwiftUI
 import UIKit
 
+enum ArcadeFaceButton: String, CaseIterable {
+    case a = "A", b = "B", x = "X", y = "Y"
+}
+
 @MainActor
 final class ArcadeModel: ObservableObject {
     let emulator: AtariEmulator
     let settingsMenu = RetroMenuController()
+    let pauseMenu = RetroMenuController()
+    @Published var showPauseMenu = false
+    private var settingsReturnToPause = false
     @Published var atariMode = true
     @Published var playing = false {
         didSet { emulator.isRunning = atariMode && playing }
@@ -29,6 +36,13 @@ final class ArcadeModel: ObservableObject {
     private var timer: Timer?
     private var libraryDirection = 0
     private var libraryRepeatRemaining: Double = 0
+    private var faceButtonOrigins: [ArcadeFaceButton: String] = [:]
+    private var inputContext: String {
+        if showLicenses { return "licenses" }
+        if showPauseMenu { return "pause" }
+        if showCoreSettings { return "settings" }
+        return atariMode ? (showGames ? "library" : "game") : "mockup"
+    }
 
     init(emulator: AtariEmulator? = nil) {
         self.emulator = emulator ?? AtariEmulator()
@@ -36,6 +50,8 @@ final class ArcadeModel: ObservableObject {
         settingsMenu.onAdjust = { [weak self] id, step in self?.changeCoreMenuValue(id, by: step) }
         settingsMenu.onActivate = { [weak self] id in self?.activateCoreMenuRow(id) }
         settingsMenu.onFocus = { [weak self] in self?.haptic() }
+        pauseMenu.onActivate = { [weak self] id in self?.activatePauseRow(id) }
+        pauseMenu.onFocus = { [weak self] in self?.haptic() }
         refreshCoreSettingsMenu()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.tick() }
@@ -44,6 +60,9 @@ final class ArcadeModel: ObservableObject {
             Task { @MainActor [weak self] in self?.loadDiagnostic() }
         }
         #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--pause-menu") {
+            Task { @MainActor [weak self] in self?.loadDiagnostic(); self?.openPauseMenu() }
+        }
         if ProcessInfo.processInfo.arguments.contains("--licenses") { showLicenses = true }
         if ProcessInfo.processInfo.arguments.contains("--core-settings") {
             libraryIndex = settingsLibraryIndex
@@ -55,7 +74,12 @@ final class ArcadeModel: ObservableObject {
     deinit { timer?.invalidate() }
 
     func tick() {
-        if showLicenses { settingsMenu.resetInput(); return }
+        if showPauseMenu {
+            guard !showLicenses, !showHelp, !showLibrary, emulator.errorMessage == nil else { pauseMenu.resetInput(); return }
+            pauseMenu.tick()
+            return
+        }
+        if showLicenses { settingsMenu.resetInput(); pauseMenu.resetInput(); return }
         if showCoreSettings {
             guard !showHelp, !showLibrary, !importingROM, emulator.errorMessage == nil else { settingsMenu.resetInput(); return }
             settingsMenu.tick()
@@ -82,7 +106,12 @@ final class ArcadeModel: ObservableObject {
 
     func move(_ direction: CGFloat, vertical: CGFloat = 0) {
         self.direction = direction
-        if showLicenses { settingsMenu.resetInput(); return }
+        if showPauseMenu {
+            guard !showLicenses, !showHelp, !showLibrary, emulator.errorMessage == nil else { pauseMenu.resetInput(); return }
+            pauseMenu.move(x: direction, y: vertical)
+            return
+        }
+        if showLicenses { settingsMenu.resetInput(); pauseMenu.resetInput(); return }
         if showCoreSettings {
             libraryDirection = 0
             guard !showHelp, !showLibrary, !importingROM, emulator.errorMessage == nil else { settingsMenu.resetInput(); return }
@@ -103,6 +132,7 @@ final class ArcadeModel: ObservableObject {
 
     func jump() {
         if showLicenses { return }
+        if showPauseMenu { pauseMenu.activate(); return }
         if showCoreSettings { settingsMenu.activate(); return }
         if atariMode {
             if showGames { activateLibrarySelection() }
@@ -117,18 +147,36 @@ final class ArcadeModel: ObservableObject {
 
     func startPause() {
         if showLicenses { showLicenses = false; return }
-        if showCoreSettings { openGameLibrary(); return }
+        if showCoreSettings { closeCoreSettings(); return }
         if atariMode {
             if showGames { activateLibrarySelection(); return }
             guard emulator.loadedName != nil else { openGameLibrary(); return }
+            if showPauseMenu { resumeLoadedGame() } else { openPauseMenu() }
+        } else {
+            playing.toggle()
+            haptic()
         }
-        playing.toggle()
-        haptic()
+    }
+
+    func faceButtonHeld(_ button: ArcadeFaceButton, pressed: Bool) {
+        if pressed { faceButtonOrigins[button] = inputContext }
+        fire(pressed, source: button.rawValue)
+    }
+
+    func faceButtonAction(_ button: ArcadeFaceButton) {
+        // Releasing a fire button that was already held when START was pressed
+        // must not immediately activate Resume or Reset in the new menu.
+        if let origin = faceButtonOrigins.removeValue(forKey: button), origin != inputContext { return }
+        switch button {
+        case .a, .x: jump()
+        case .b, .y: secondaryAction()
+        }
     }
 
     func select(_ game: ArcadeGame) {
         playing = false
         atariMode = false
+        showPauseMenu = false
         selectedGame = game
         score = 0
         playerX = 0.28
@@ -139,41 +187,90 @@ final class ArcadeModel: ObservableObject {
 
     func secondaryAction() {
         if showLicenses { showLicenses = false; return }
-        if showCoreSettings { openGameLibrary() }
+        if showPauseMenu { resumeLoadedGame() }
+        else if showCoreSettings { closeCoreSettings() }
         else { jump() }
     }
 
     func fire(_ pressed: Bool, source: String) {
-        guard atariMode, !showGames, !showCoreSettings, !showLicenses else { return }
+        guard atariMode, !showGames, !showCoreSettings, !showPauseMenu, !showLicenses else { return }
         if pressed, emulator.loadedName != nil, !playing { playing = true }
         emulator.fire(pressed, source: source)
         if pressed { haptic() }
     }
 
     func consoleSelect() {
-        if showLicenses { return }
-        if showCoreSettings { settingsMenu.adjust(-1); return }
+        if showLicenses { showLicenses = false; return }
+        if showCoreSettings { closeCoreSettings(); return }
+        if showPauseMenu { return }
         if atariMode {
             if showGames { activateLibrarySelection(); return }
-            guard emulator.loadedName != nil else { openGameLibrary(); return }
-            showGames = false
-            playing = true; emulator.consoleSelect(); haptic()
+            guard emulator.loadedName != nil else { return }
+            emulator.consoleSelect()
+            haptic()
         } else { showLibrary = true }
     }
 
-    func consoleReset() {
-        if showLicenses { return }
-        if showCoreSettings { settingsMenu.adjust(1); return }
-        if atariMode {
-            if showGames { activateLibrarySelection(); return }
-            guard emulator.loadedName != nil else { openGameLibrary(); return }
-            showGames = false
-            playing = true; emulator.consoleReset(); haptic()
-        } else { startPause() }
+    func resetCurrentGame() {
+        guard atariMode, showPauseMenu, emulator.loadedName != nil else { return }
+        resumeLoadedGame()
+        emulator.consoleReset()
+    }
+
+    func openPauseMenu() {
+        guard atariMode, emulator.loadedName != nil else { return }
+        playing = false
+        showGames = false
+        showCoreSettings = false
+        showPauseMenu = true
+        settingsReturnToPause = false
+        libraryDirection = 0
+        pauseMenu.resetInput()
+        emulator.move(x: 0, y: 0)
+        refreshPauseMenu()
+        pauseMenu.focus("pause.resume")
+        haptic()
+    }
+
+    var pauseMenuSections: [RetroMenuSection] {
+        [RetroMenuSection(id: "Pause", title: emulator.loadedName ?? "Game", rows: [
+            RetroMenuRow(id: "pause.resume", title: "Resume game"),
+            RetroMenuRow(id: "pause.reset", title: "Reset game", help: "Press A or X to press the Atari RESET switch and resume."),
+            RetroMenuRow(id: "pause.save", title: emulator.stateMessage == "State saved." ? "Save state ✓" : "Save state"),
+            RetroMenuRow(id: "pause.load", title: "Load state", enabled: emulator.hasManualSave),
+            RetroMenuRow(id: "pause.settings", title: "Settings"),
+            RetroMenuRow(id: "pause.library", title: "Game library")
+        ])]
+    }
+
+    func refreshPauseMenu() { pauseMenu.configure(pauseMenuSections.flatMap(\.rows)) }
+
+    private func activatePauseRow(_ id: String) {
+        guard showPauseMenu, !showLicenses, emulator.errorMessage == nil else { return }
+        switch id {
+        case "pause.resume": resumeLoadedGame()
+        case "pause.reset": resetCurrentGame()
+        case "pause.save": _ = emulator.saveState(); refreshPauseMenu(); haptic()
+        case "pause.load": if emulator.loadState() { resumeLoadedGame() }
+        case "pause.settings":
+            showPauseMenu = false
+            settingsReturnToPause = true
+            showCoreSettings = true
+            refreshCoreSettingsMenu()
+            settingsMenu.resetInput()
+        case "pause.library": openGameLibrary()
+        default: break
+        }
+    }
+
+    func closeCoreSettings() {
+        if settingsReturnToPause { openPauseMenu() }
+        else { openGameLibrary() }
     }
 
     func loadDiagnostic() {
         playing = false; atariMode = true
+        showPauseMenu = false
         emulator.loadDiagnostic()
         if emulator.errorMessage == nil {
             showGames = showCoreSettings
@@ -184,20 +281,15 @@ final class ArcadeModel: ObservableObject {
     }
 
     func openGameLibrary() {
+        showPauseMenu = false
+        settingsReturnToPause = false
+        pauseMenu.resetInput()
         playing = false
         atariMode = true
         showGames = true
         showCoreSettings = false
         settingsMenu.resetInput()
         move(0)
-    }
-
-    func openLibrary() {
-        if showLicenses { showLicenses = false; return }
-        if showCoreSettings { openGameLibrary() }
-        else if atariMode && showGames { activateLibrarySelection() }
-        else if atariMode { openGameLibrary() }
-        else { showLibrary = true }
     }
 
     var libraryItemCount: Int { emulator.cartridges.count + 2 }
@@ -218,6 +310,7 @@ final class ArcadeModel: ObservableObject {
         if selectedIndex == 0 { importingROM = true }
         else if selectedIndex == settingsLibraryIndex {
             playing = false
+            settingsReturnToPause = false
             refreshCoreSettingsMenu()
             if emulator.loadedName != nil { settingsMenu.focus("game.resume") }
             settingsMenu.resetInput()
@@ -227,6 +320,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func playCartridge(_ cartridge: AtariCartridge) {
+        showPauseMenu = false
         playing = false
         atariMode = true
         emulator.open(cartridge)
@@ -275,7 +369,7 @@ extension ArcadeModel {
             RetroMenuRow(id: "core.defaults", title: "Restore defaults", help: "Press A to restore the core's saved default settings.")
         ]))
         sections.append(RetroMenuSection(id: "Navigation", title: "", rows: [
-            RetroMenuRow(id: "menu.back", title: "Back / Exit", help: "Press A to return to your game library.")
+            RetroMenuRow(id: "menu.back", title: "Back / Exit", help: settingsReturnToPause ? "Return to the pause menu." : "Return to your game library.")
         ]))
         return sections
     }
@@ -312,7 +406,7 @@ extension ArcadeModel {
         } else if id == "game.load" {
             if emulator.loadState() { resumeLoadedGame() }
         } else if id == "menu.back" {
-            openGameLibrary()
+            closeCoreSettings()
             haptic()
         } else if id == "core.defaults" {
             emulator.restoreCoreDefaults()
@@ -321,8 +415,11 @@ extension ArcadeModel {
         } else { changeCoreMenuValue(id, by: 1, wrapping: true) }
     }
 
-    private func resumeLoadedGame() {
+    func resumeLoadedGame() {
         guard emulator.loadedName != nil else { return }
+        showPauseMenu = false
+        settingsReturnToPause = false
+        pauseMenu.resetInput()
         showCoreSettings = false
         showGames = false
         settingsMenu.resetInput()

@@ -96,8 +96,8 @@ struct CabinetView: View {
                 }
                 VStack {
                     Spacer()
-                    if !model.playing && (!model.atariMode || (!model.showGames && model.emulator.loadedName != nil)) {
-                        Button { model.startPause() } label: {
+                    if !model.playing && !model.showPauseMenu && !model.showCoreSettings && (!model.atariMode || (!model.showGames && model.emulator.loadedName != nil)) {
+                        Button { if model.atariMode { model.resumeLoadedGame() } else { model.startPause() } } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "play.fill").font(.system(size: 10))
                                 Text(model.atariMode ? "PAUSED · RESUME" : model.elapsed == 0 ? "PRESS START" : "PAUSED · RESUME")
@@ -158,7 +158,7 @@ struct CabinetView: View {
                     .font(.system(size: 30, weight: .black, design: .rounded)).foregroundStyle(CabinetInk.cream)
                 Text(model.atariMode ? "In the library, move the joystick left or right and press any cabinet button to select. Choose Import to add an Atari 2600 .a26 or .bin cartridge. The system test is an original cartridge: hold FIRE for a white screen and a tone; move the stick to change the playfield colors." : "Barrel Run is an interactive cabinet mockup. Move the runner, jump, and watch the barrels roll.")
                     .foregroundStyle(.white.opacity(0.7))
-                ForEach(model.atariMode ? [("arcade.stick", "JOYSTICK", "Drag in any direction. Supports diagonals."), ("a.circle.fill", "A / B", "Hold to fire. Both map to the Atari fire button."), ("x.circle.fill", "X / Y", "X: Atari SELECT. Y: Atari RESET."), ("pause.circle.fill", "SELECT / START", "SELECT: library. START: pause or resume.")] : [("arcade.stick", "JOYSTICK", "Drag left or right to move."), ("a.circle.fill", "A / B", "Jump. Each jump adds 100 points."), ("x.circle.fill", "X / SELECT", "Pick a cabinet color remix."), ("y.circle.fill", "Y / START", "Start or pause the cabinet.")], id: \.0) { row in
+                ForEach(model.atariMode ? [("arcade.stick", "JOYSTICK", "Drag in any direction. Supports diagonals."), ("a.circle.fill", "A / B / X / Y", "Hold any face button to fire."), ("line.3.horizontal", "SELECT", "Press the Atari SELECT switch."), ("pause.circle.fill", "START", "Pause for Resume, Reset, saves, Settings, and Game Library.")] : [("arcade.stick", "JOYSTICK", "Drag left or right to move."), ("a.circle.fill", "A / B / X / Y", "Jump. Each jump adds 100 points."), ("line.3.horizontal", "SELECT", "Open cabinet settings."), ("pause.circle.fill", "START", "Pause or resume the cabinet.")], id: \.0) { row in
                     HStack(spacing: 18) {
                         Image(systemName: row.0).font(.title2).foregroundStyle(CabinetInk.yellow).frame(width: 32)
                         VStack(alignment: .leading, spacing: 5) {

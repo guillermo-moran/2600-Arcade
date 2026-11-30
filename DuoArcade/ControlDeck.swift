@@ -41,7 +41,7 @@ struct ControlDeck: View {
                     .padding(.horizontal, width * 0.055)
                     .frame(maxHeight: .infinity)
                     HStack(alignment: .center, spacing: duo ? 32 : 23) {
-                        utilityButton("SELECT") { model.openLibrary() }
+                        utilityButton("SELECT") { model.consoleSelect() }
                         utilityButton(model.playing ? "PAUSE" : "START") { model.startPause() }
                     }.overlay(alignment: .trailing) {
                         speaker.frame(width: duo ? 72 : 37).offset(x: duo ? 140 : 70)
@@ -121,8 +121,13 @@ struct ControlDeck: View {
                 model.move(0)
             })
         .accessibilityLabel("Joystick")
-        .accessibilityValue(model.showCoreSettings ? "Up and down choose a setting. Left and right change its value." : model.atariMode && model.showGames ? "Move left or right to choose a game" : model.atariMode ? "Drag in any direction to move" : "Drag left or right to move")
+        .accessibilityValue(model.showPauseMenu ? "Up and down choose a pause menu action." : model.showCoreSettings ? "Up and down choose a setting. Left and right change its value." : model.atariMode && model.showGames ? "Move left or right to choose a game" : model.atariMode ? "Drag in any direction to move" : "Drag left or right to move")
         .accessibilityAdjustableAction { direction in
+            if model.showPauseMenu {
+                model.pauseMenu.move(x: 0, y: direction == .increment ? 1 : -1)
+                model.pauseMenu.resetInput()
+                return
+            }
             if model.showCoreSettings {
                 model.settingsMenu.adjust(direction == .increment ? 1 : -1)
                 return
@@ -141,14 +146,17 @@ struct ControlDeck: View {
 
     private func actionButtons(unit: CGFloat) -> some View {
         let diameter = max(46, 80 * unit)
+        let menu = model.showCoreSettings || model.showPauseMenu || model.showGames
+        let primaryHint = menu ? "Select" : model.atariMode ? "Fire" : "Jump"
+        let secondaryHint = model.showCoreSettings || model.showPauseMenu ? "Back" : primaryHint
         return VStack(spacing: duo ? 5 : 6) {
             HStack(spacing: duo ? 22 : 16) {
-                arcadeButton("A", color: CabinetInk.red, diameter: diameter, hint: model.showCoreSettings ? "Change selected setting" : model.atariMode ? "Fire" : "Jump", heldAction: { model.fire($0, source: "A") }) { model.jump() }
-                arcadeButton("B", color: CabinetInk.blue, diameter: diameter, hint: model.showCoreSettings ? "Back" : model.atariMode ? "Fire" : "Jump", heldAction: { model.fire($0, source: "B") }) { model.secondaryAction() }
+                arcadeButton("A", color: CabinetInk.red, diameter: diameter, hint: primaryHint, heldAction: { model.faceButtonHeld(.a, pressed: $0) }) { model.faceButtonAction(.a) }
+                arcadeButton("B", color: CabinetInk.blue, diameter: diameter, hint: secondaryHint, heldAction: { model.faceButtonHeld(.b, pressed: $0) }) { model.faceButtonAction(.b) }
             }
             HStack(spacing: duo ? 22 : 16) {
-                arcadeButton("X", color: CabinetInk.yellow, diameter: diameter, hint: model.showCoreSettings ? "Previous value" : model.atariMode ? "Atari SELECT" : "Select cabinet") { model.consoleSelect() }
-                arcadeButton("Y", color: CabinetInk.green, diameter: diameter, hint: model.showCoreSettings ? "Next value" : model.atariMode ? "Atari RESET" : "Start or pause") { model.consoleReset() }
+                arcadeButton("X", color: CabinetInk.yellow, diameter: diameter, hint: primaryHint, heldAction: { model.faceButtonHeld(.x, pressed: $0) }) { model.faceButtonAction(.x) }
+                arcadeButton("Y", color: CabinetInk.green, diameter: diameter, hint: secondaryHint, heldAction: { model.faceButtonHeld(.y, pressed: $0) }) { model.faceButtonAction(.y) }
             }
         }
     }

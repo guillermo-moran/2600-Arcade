@@ -77,17 +77,17 @@ No commercial ROMs are included. There is an original **Duo Color Test** diagnos
 | Control | During a game |
 | :--- | :--- |
 | **Joystick** | Player 1 movement, including diagonals |
-| **A / B** | Hold to fire |
-| **X** | Atari SELECT switch |
-| **Y** | Atari RESET switch |
-| **SELECT** | Return to the game library |
-| **START / PAUSE** | Pause or resume |
+| **A / B / X / Y** | Hold any face button to fire |
+| **SELECT** | Atari SELECT switch |
+| **START / PAUSE** | Open the on-screen pause menu; press again to resume |
 
-In the **library**, left/right browses and any cabinet button selects. In **Settings**, up/down moves between rows, left/right changes values, and **A** selects. **B**, **SELECT**, **START**, or the selectable **Back / Exit** row returns to the library. Touch controls work too.
+In the **library**, left/right browses and any cabinet button selects. In **Settings**, up/down moves between rows, left/right changes values, and **A/X** select. **B/Y** go back. **SELECT**, **START**, and **Back / Exit** also return to the previous menu. Touch controls work too.
 
 ### Save the good run
 
-From a game, use **SELECT → Settings**:
+Press **START / PAUSE** during a game for **Resume game**, **Reset game**, **Save state**, **Load state**, **Settings**, and **Game library**. Choose an on-screen action by touch or use the joystick and **A/X**; **B/Y** resume without resetting. Reset is available only in this menu.
+
+Saved progress works as follows:
 
 | Action | What it keeps |
 | :--- | :--- |

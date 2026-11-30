@@ -10,7 +10,7 @@ The app opens to the cabinet with a cartridge carousel centered inside the upper
 
 Move the joystick left or right to cycle through the carousel. A nudge moves once; holding the stick repeats after a short delay. Selection wraps at both ends. Press any cabinet button (A, B, X, Y, SELECT, or START) to activate the centered item. Import opens Files; choosing a game starts emulation. Touch and accessibility navigation are also supported.
 
-Choose Import and pick an uncompressed `.a26` or `.bin` file from Files. Importing adds the game to the persistent library without starting it, and centers the newly imported game. ROM files must be between 2 KB and 512 KB. Imported cartridges are copied into the app's Documents/Cartridges directory with an atomic JSON library index and remain available after relaunch. During gameplay, SELECT returns to the carousel.
+Choose Import and pick an uncompressed `.a26` or `.bin` file from Files. Importing adds the game to the persistent library without starting it, and centers the newly imported game. ROM files must be between 2 KB and 512 KB. Imported cartridges are copied into the app's Documents/Cartridges directory with an atomic JSON library index and remain available after relaunch. During gameplay, START opens the pause menu; choose Game library to return to the carousel.
 
 Use the development launch argument `--atari-diagnostic` to execute an original 4K Atari cartridge. It shows color bars; the joystick changes playfield colors, and holding FIRE changes the background to white and plays a tone. No commercial games are included.
 
@@ -19,13 +19,11 @@ Use the development launch argument `--atari-diagnostic` to execute an original 
 | Cabinet control | Atari function |
 | --- | --- |
 | Joystick | Player 1 directions, including diagonals |
-| A or B, held | Player 1 FIRE |
-| X | Atari console SELECT switch |
-| Y | Atari console RESET switch |
-| SELECT | Show the game library inside the emulator screen |
-| START / PAUSE | Pause or resume emulation |
+| A / B / X / Y, held | Player 1 FIRE |
+| SELECT | Atari console SELECT switch |
+| START / PAUSE | Open the pause menu; press again to resume |
 
-The X and Y cabinet buttons provide the Atari console switches. Settings are available from the cartridge carousel. Both fire buttons can be held simultaneously; releasing one does not cancel the other. Opening the game library, importing a cartridge, opening help or settings, or leaving the app pauses emulation and releases inputs. The SELECT button returns from gameplay to the library centered inside the emulator display.
+SELECT is the Atari console SELECT switch. Reset is an on-screen action in the pause menu, not a face-button shortcut. Settings are available from the cartridge carousel. All four fire buttons can be held simultaneously; releasing one does not cancel the other. Opening the game library, importing a cartridge, opening help or settings, or leaving the app pauses emulation and releases inputs. START opens the reusable retro pause menu inside the emulator display, with Resume, Reset, Save, Load, Settings, and Game library actions. A/X select, B/Y resume, and joystick up/down chooses an action. Reset actions do not repeat when holding a direction.
 
 ## Duo and iPhone layout
 
@@ -45,7 +43,7 @@ SwiftUI previews at the bottom of `CabinetView.swift` cover iPhone portrait, iPh
 
 Each ROM has one manual checkpoint and a separate autosave in `Documents/Cartridges/SaveStates`. States are keyed by the ROM's SHA-256 fingerprint, so duplicate imports of the same ROM share progress while different ROMs remain isolated. Files are written atomically and include a format/core revision, payload checksum, frame count, and a preview frame. Invalid or incompatible files are rejected before loading; the bridge also keeps a rollback snapshot during core restoration.
 
-While playing, press SELECT to return to the carousel, choose Settings, then use the joystick and A to select **Save state**, **Load state**, or **Resume game**. Load stays disabled until a manual checkpoint exists. Saving again replaces the manual checkpoint; autosaving never overwrites it. Loading resumes the restored game.
+While playing, press START to open the pause menu, then use touch or the joystick and A/X to choose **Save state**, **Load state**, or **Resume game**. These actions are also available in Settings. Load stays disabled until a manual checkpoint exists. Saving again replaces the manual checkpoint; autosaving never overwrites it. Loading resumes the restored game.
 
 Pausing, entering the library, switching games, closing Duo, and resigning the active app scene pause emulation and autosave progress. Selecting an imported game restores its newest valid automatic or manual checkpoint, including after an app relaunch. An unexpected process kill before a pause/background transition can only recover the last checkpoint. Core display/audio preferences remain global settings, independent of the saved machine state. The current core does not expose cartridge battery RAM; persistent progress is provided through these states.
 
@@ -76,7 +74,7 @@ To launch the bundled diagnostic automatically during development, add `--atari-
 
 ## Core settings
 
-Select **Settings** in the carousel with the joystick and any cabinet button. The settings pane opens inside the upper emulator display; the cabinet stays visible. The pane uses the reusable retro arcade menu. Move the joystick up/down to select a highlighted row and left/right to change its value. Hold a direction to repeat. A cycles values or activates actions, X/Y step backward/forward, and B, SELECT, or START returns to the carousel. Disabled settings are skipped, and the list automatically scrolls to keep the highlight visible. Touch controls remain available. Adjustable options include:
+Select **Settings** in the carousel with the joystick and any cabinet button. The settings pane opens inside the upper emulator display; the cabinet stays visible. The pane uses the reusable retro arcade menu. Move the joystick up/down to select a highlighted row and left/right to change its value. Hold a direction to repeat. A/X cycle values or activate actions. B/Y, SELECT, and START return to the previous menu (the pause menu when Settings was opened there, or the library when opened from the carousel). Disabled settings are skipped, and the list automatically scrolls to keep the highlight visible. Touch controls remain available. Adjustable options include:
 
 - Color palette: Standard or Z26.
 - Frame blending: Off, Simple, or four ghosting strengths.
@@ -86,7 +84,7 @@ Select **Settings** in the carousel with the joystick and any cabinet button. Th
 
 Choices and descriptions come from the bundled core's option definitions. Options for analog-only controllers and Stelladaptor hardware are not exposed because this frontend does not provide those inputs. Preferences are saved atomically in `Documents/Cartridges/core-settings.json`; palette, blending, audio, and sensitivity updates reach Stella on the next emulated frame. Changing color depth marks a pending reload and does not automatically restart the current game. **Restore Core Defaults** persists the app's defaults, including its existing 24-bit color default.
 
-Select **Back / Exit** with the joystick and press A to return to the carousel. Up from the first row wraps directly to Back / Exit. The header BACK button and B, SELECT, and START remain shortcuts. The joystick does not change games behind the settings pane. A debug launch argument, `--core-settings`, opens this pane directly for visual QA.
+Select **Back / Exit** with the joystick and press A/X to return to the previous menu. Up from the first row wraps directly to Back / Exit. The header BACK button and B/Y, SELECT, and START remain shortcuts. The joystick does not change games behind the settings pane. A debug launch argument, `--core-settings`, opens this pane directly for visual QA.
 
 ## Reusable arcade menus
 

@@ -11,7 +11,9 @@ struct AtariScreen: View {
         GeometryReader { geometry in
             ZStack {
                 Color.black
-                if model.showCoreSettings {
+                if model.showPauseMenu {
+                    AtariPausePane(model: model, emulator: emulator)
+                } else if model.showCoreSettings {
                     CoreSettingsPane(model: model, emulator: emulator)
                 } else if showingGames {
                     gameLibrary(in: geometry.size)
@@ -168,7 +170,7 @@ struct CoreSettingsPane: View {
 
     var body: some View {
         RetroMenuPanel(title: "Settings", sections: model.coreSettingsMenuSections,
-                       controller: model.settingsMenu, onBack: { model.openGameLibrary() })
+                       controller: model.settingsMenu, onBack: { model.closeCoreSettings() })
             .onAppear { model.refreshCoreSettingsMenu() }
             .onChange(of: emulator.coreSettings) { _, _ in model.refreshCoreSettingsMenu() }
             .onChange(of: emulator.hasManualSave) { _, _ in model.refreshCoreSettingsMenu() }
@@ -221,5 +223,19 @@ struct ArcadeLicensesView: View {
         .background(CabinetInk.black)
         .navigationTitle("Licenses")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct AtariPausePane: View {
+    @ObservedObject var model: ArcadeModel
+    @ObservedObject var emulator: AtariEmulator
+
+    var body: some View {
+        RetroMenuPanel(title: "Paused", sections: model.pauseMenuSections,
+                       controller: model.pauseMenu, onBack: { model.resumeLoadedGame() },
+                       controlHint: "STICK: CHOOSE")
+            .onAppear { model.refreshPauseMenu() }
+            .onChange(of: emulator.hasManualSave) { _, _ in model.refreshPauseMenu() }
+            .accessibilityIdentifier("atariPausePane")
     }
 }
