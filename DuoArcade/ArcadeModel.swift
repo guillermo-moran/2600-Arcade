@@ -8,8 +8,10 @@ enum ArcadeFaceButton: String, CaseIterable {
 @MainActor
 final class ArcadeModel: ObservableObject {
     let emulator: AtariEmulator
+    let cameraLid: CameraLidDisplay
     let settingsMenu = RetroMenuController()
     let pauseMenu = RetroMenuController()
+    let cameraLidConsentMenu = RetroMenuController()
     @Published var showPauseMenu = false
     private var settingsReturnToPause = false
     @Published var atariMode = true
@@ -30,6 +32,7 @@ final class ArcadeModel: ObservableObject {
     @Published var importingROM = false
     @Published var showCoreSettings = false
     @Published var showLicenses = false
+    @Published var showCameraLidConsent = false
     @Published var selectedGame = ArcadeGame.barrelRun
     private var direction: CGFloat = 0
     private var jumpTime: Double = 0
@@ -38,20 +41,27 @@ final class ArcadeModel: ObservableObject {
     private var libraryRepeatRemaining: Double = 0
     private var faceButtonOrigins: [ArcadeFaceButton: String] = [:]
     private var inputContext: String {
+        if showCameraLidConsent { return "camera-consent" }
         if showLicenses { return "licenses" }
         if showPauseMenu { return "pause" }
         if showCoreSettings { return "settings" }
         return atariMode ? (showGames ? "library" : "game") : "mockup"
     }
 
-    init(emulator: AtariEmulator? = nil) {
+    init(emulator: AtariEmulator? = nil, cameraLid: CameraLidDisplay? = nil) {
         self.emulator = emulator ?? AtariEmulator()
+        self.cameraLid = cameraLid ?? .shared
         self.emulator.onFailure = { [weak self] in self?.playing = false }
         settingsMenu.onAdjust = { [weak self] id, step in self?.changeCoreMenuValue(id, by: step) }
         settingsMenu.onActivate = { [weak self] id in self?.activateCoreMenuRow(id) }
         settingsMenu.onFocus = { [weak self] in self?.haptic() }
         pauseMenu.onActivate = { [weak self] id in self?.activatePauseRow(id) }
         pauseMenu.onFocus = { [weak self] in self?.haptic() }
+        cameraLidConsentMenu.onActivate = { [weak self] id in
+            if id == "lid.enable" { self?.confirmCameraLid() }
+            else { self?.cancelCameraLidConsent() }
+        }
+        cameraLidConsentMenu.onFocus = { [weak self] in self?.haptic() }
         refreshCoreSettingsMenu()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.tick() }
@@ -60,6 +70,7 @@ final class ArcadeModel: ObservableObject {
             Task { @MainActor [weak self] in self?.loadDiagnostic() }
         }
         #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--import-preview") { importingROM = true }
         if ProcessInfo.processInfo.arguments.contains("--pause-menu") {
             Task { @MainActor [weak self] in self?.loadDiagnostic(); self?.openPauseMenu() }
         }
@@ -68,12 +79,21 @@ final class ArcadeModel: ObservableObject {
             libraryIndex = settingsLibraryIndex
             showCoreSettings = true
         }
+        if ProcessInfo.processInfo.arguments.contains("--camera-lid-consent-preview") {
+            showCoreSettings = true
+            presentCameraLidConsent()
+        }
         #endif
     }
 
     deinit { timer?.invalidate() }
 
     func tick() {
+        if showCameraLidConsent {
+            guard !showHelp, !showLibrary, !showLicenses, !importingROM, emulator.errorMessage == nil else { cameraLidConsentMenu.resetInput(); return }
+            cameraLidConsentMenu.tick()
+            return
+        }
         if showPauseMenu {
             guard !showLicenses, !showHelp, !showLibrary, emulator.errorMessage == nil else { pauseMenu.resetInput(); return }
             pauseMenu.tick()
@@ -106,6 +126,11 @@ final class ArcadeModel: ObservableObject {
 
     func move(_ direction: CGFloat, vertical: CGFloat = 0) {
         self.direction = direction
+        if showCameraLidConsent {
+            guard !showHelp, !showLibrary, !showLicenses, !importingROM, emulator.errorMessage == nil else { cameraLidConsentMenu.resetInput(); return }
+            cameraLidConsentMenu.move(x: direction, y: vertical)
+            return
+        }
         if showPauseMenu {
             guard !showLicenses, !showHelp, !showLibrary, emulator.errorMessage == nil else { pauseMenu.resetInput(); return }
             pauseMenu.move(x: direction, y: vertical)
@@ -131,6 +156,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func jump() {
+        if showCameraLidConsent { cameraLidConsentMenu.activate(); return }
         if showLicenses { return }
         if showPauseMenu { pauseMenu.activate(); return }
         if showCoreSettings { settingsMenu.activate(); return }
@@ -146,6 +172,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func startPause() {
+        if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showCoreSettings { closeCoreSettings(); return }
         if atariMode {
@@ -186,6 +213,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func secondaryAction() {
+        if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showPauseMenu { resumeLoadedGame() }
         else if showCoreSettings { closeCoreSettings() }
@@ -193,13 +221,14 @@ final class ArcadeModel: ObservableObject {
     }
 
     func fire(_ pressed: Bool, source: String) {
-        guard atariMode, !showGames, !showCoreSettings, !showPauseMenu, !showLicenses else { return }
+        guard atariMode, !showGames, !showCoreSettings, !showPauseMenu, !showLicenses, !showCameraLidConsent else { return }
         if pressed, emulator.loadedName != nil, !playing { playing = true }
         emulator.fire(pressed, source: source)
         if pressed { haptic() }
     }
 
     func consoleSelect() {
+        if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showCoreSettings { closeCoreSettings(); return }
         if showPauseMenu { return }
@@ -292,6 +321,22 @@ final class ArcadeModel: ObservableObject {
         move(0)
     }
 
+    func finishROMImport(_ result: Result<URL, Error>) {
+        importingROM = false
+        switch result {
+        case .success(let url):
+            emulator.importROM(from: url)
+            if emulator.errorMessage == nil,
+               let index = emulator.cartridges.firstIndex(where: { $0.id == emulator.loadedCartridgeID }) {
+                libraryIndex = index + 1
+            }
+        case .failure(let error):
+            if (error as NSError).code != NSUserCancelledError {
+                emulator.errorMessage = error.localizedDescription
+            }
+        }
+    }
+
     var libraryItemCount: Int { emulator.cartridges.count + 2 }
     var settingsLibraryIndex: Int { libraryItemCount - 1 }
     var librarySelectionIndex: Int { ((libraryIndex % libraryItemCount) + libraryItemCount) % libraryItemCount }
@@ -337,6 +382,49 @@ final class ArcadeModel: ObservableObject {
 }
 
 extension ArcadeModel {
+    var cameraLidConsentSections: [RetroMenuSection] {
+        [RetroMenuSection(id: "lid.consent", title: "", rows: [
+            RetroMenuRow(id: "lid.enable", title: "Enable camera-powered lid"),
+            RetroMenuRow(id: "lid.cancel", title: "Cancel")
+        ])]
+    }
+
+    private func presentCameraLidConsent() {
+        settingsMenu.resetInput()
+        pauseMenu.resetInput()
+        libraryDirection = 0
+        cameraLidConsentMenu.configure(cameraLidConsentSections.flatMap(\.rows))
+        cameraLidConsentMenu.focus("lid.cancel")
+        cameraLidConsentMenu.resetInput()
+        showCameraLidConsent = true
+    }
+
+    var supportsCameraLid: Bool {
+        if #available(iOS 27.1, *) { return ArcadeAppDelegate.hasHinge }
+        return false
+    }
+
+    func confirmCameraLid() {
+        guard showCameraLidConsent, supportsCameraLid else { return }
+        showCameraLidConsent = false
+        cameraLidConsentMenu.resetInput()
+        settingsMenu.resetInput()
+        Task { await cameraLid.setEnabled(true); refreshCoreSettingsMenu() }
+    }
+
+    func cancelCameraLidConsent() {
+        showCameraLidConsent = false
+        cameraLidConsentMenu.resetInput()
+        settingsMenu.resetInput()
+    }
+
+    private func changeCameraLid(to enabled: Bool) {
+        guard supportsCameraLid else { return }
+        settingsMenu.resetInput()
+        if enabled { presentCameraLidConsent() }
+        else { Task { await cameraLid.setEnabled(false); refreshCoreSettingsMenu() } }
+    }
+
     var coreSettingsMenuSections: [RetroMenuSection] {
         var sections = ["Display", "Audio", "Controls"].map { section in
             RetroMenuSection(id: section, title: section, rows: emulator.coreOptions.filter { $0.section == section }.map { option in
@@ -363,11 +451,16 @@ extension ArcadeModel {
                 RetroMenuRow(id: "game.load", title: "Load state", enabled: emulator.hasManualSave, help: emulator.hasManualSave ? "Return to this game's manual checkpoint." : "Save a state first to enable loading.")
             ]), at: 0)
         }
-        sections.append(RetroMenuSection(id: "App", title: "Cabinet", rows: [
+        var cabinetRows = [
             RetroMenuRow(id: "app.sound", title: "Sound + haptics", value: soundEnabled ? "ON" : "OFF"),
             RetroMenuRow(id: "app.licenses", title: "Licenses + source", help: "GPLv2, Stella credits, third-party notices, and the source repository link."),
             RetroMenuRow(id: "core.defaults", title: "Restore defaults", help: "Press A to restore the core's saved default settings.")
-        ]))
+        ]
+        if supportsCameraLid {
+            cabinetRows.insert(RetroMenuRow(id: "app.cameraLid", title: "Camera-powered lid", value: cameraLid.enabled ? "ON" : "OFF",
+                help: "\(cameraLid.status) Live camera needed for lid artwork; no recording or uploads."), at: 1)
+        }
+        sections.append(RetroMenuSection(id: "App", title: "Cabinet", rows: cabinetRows))
         sections.append(RetroMenuSection(id: "Navigation", title: "", rows: [
             RetroMenuRow(id: "menu.back", title: "Back / Exit", help: settingsReturnToPause ? "Return to the pause menu." : "Return to your game library.")
         ]))
@@ -379,11 +472,14 @@ extension ArcadeModel {
     }
 
     private func changeCoreMenuValue(_ id: String, by step: Int, wrapping: Bool = false) {
-        guard showCoreSettings, !showHelp, !showLibrary, !importingROM, emulator.errorMessage == nil,
+        guard showCoreSettings, !showHelp, !showLibrary, !importingROM, !showCameraLidConsent, emulator.errorMessage == nil,
               coreSettingsMenuSections.flatMap(\.rows).contains(where: { $0.id == id && $0.enabled }) else { return }
         if id == "app.sound" {
             let next = wrapping ? !soundEnabled : step > 0
             if next != soundEnabled { soundEnabled = next; haptic() }
+        } else if id == "app.cameraLid" {
+            let next = wrapping ? !cameraLid.enabled : step > 0
+            if next != cameraLid.enabled { changeCameraLid(to: next) }
         } else if let option = emulator.coreOptions.first(where: { $0.key == id }), !option.choices.isEmpty {
             let current = option.choices.firstIndex(where: { $0.value == emulator.coreSettings[id] }) ?? 0
             let next = wrapping ? (current + step + option.choices.count) % option.choices.count : min(option.choices.count - 1, max(0, current + step))
@@ -393,7 +489,7 @@ extension ArcadeModel {
     }
 
     private func activateCoreMenuRow(_ id: String) {
-        guard showCoreSettings, !showHelp, !showLibrary, !importingROM, emulator.errorMessage == nil else { return }
+        guard showCoreSettings, !showHelp, !showLibrary, !importingROM, !showCameraLidConsent, emulator.errorMessage == nil else { return }
         if id == "app.licenses" {
             settingsMenu.resetInput()
             showLicenses = true

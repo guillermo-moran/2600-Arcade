@@ -1,5 +1,4 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 struct AtariScreen: View {
     @ObservedObject var model: ArcadeModel
@@ -11,7 +10,9 @@ struct AtariScreen: View {
         GeometryReader { geometry in
             ZStack {
                 Color.black
-                if model.showPauseMenu {
+                if model.showCameraLidConsent {
+                    CameraLidConsentPane(model: model)
+                } else if model.showPauseMenu {
                     AtariPausePane(model: model, emulator: emulator)
                 } else if model.showCoreSettings {
                     CoreSettingsPane(model: model, emulator: emulator)
@@ -26,26 +27,6 @@ struct AtariScreen: View {
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
 
         }
-        .fileImporter(isPresented: $model.importingROM, allowedContentTypes: [.item]) { result in
-            switch result {
-            case .success(let url):
-                emulator.importROM(from: url)
-                if emulator.errorMessage == nil,
-                   let index = emulator.cartridges.firstIndex(where: { $0.id == emulator.loadedCartridgeID }) {
-                    model.libraryIndex = index + 1
-                }
-            case .failure(let error):
-                if (error as NSError).code != NSUserCancelledError {
-                    emulator.errorMessage = error.localizedDescription
-                }
-            }
-        }
-        .alert("Emulator", isPresented: Binding(
-            get: { emulator.errorMessage != nil && !model.showLibrary },
-            set: { if !$0 { emulator.errorMessage = nil } }
-        )) {
-            Button("OK") { emulator.errorMessage = nil }
-        } message: { Text(emulator.errorMessage ?? "") }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Atari 2600 emulator")
     }
@@ -164,9 +145,28 @@ struct CabinetSettingsView: View {
 
 }
 
+struct CameraLidConsentPane: View {
+    @ObservedObject var model: ArcadeModel
+
+    var body: some View {
+        RetroMenuPanel(title: "Camera-powered lid", sections: model.cameraLidConsentSections,
+                       controller: model.cameraLidConsentMenu, onBack: { model.cancelCameraLidConsent() },
+                       controlHint: "STICK: CHOOSE",
+                       message: "Keep a live camera session running to show the lid artwork on the outer screen while Duo is open.\n\nThe camera indicator stays visible and battery use increases. Nothing is recorded or uploaded; the microphone is never used.\n\nThe camera stops when you disable this setting, close Duo, or leave the app. iOS will ask for camera access next.")
+            .accessibilityIdentifier("cameraLidConsentPane")
+    }
+}
+
 struct CoreSettingsPane: View {
     @ObservedObject var model: ArcadeModel
     @ObservedObject var emulator: AtariEmulator
+    @ObservedObject var cameraLid: CameraLidDisplay
+
+    init(model: ArcadeModel, emulator: AtariEmulator) {
+        self.model = model
+        self.emulator = emulator
+        self.cameraLid = model.cameraLid
+    }
 
     var body: some View {
         RetroMenuPanel(title: "Settings", sections: model.coreSettingsMenuSections,
@@ -174,6 +174,8 @@ struct CoreSettingsPane: View {
             .onAppear { model.refreshCoreSettingsMenu() }
             .onChange(of: emulator.coreSettings) { _, _ in model.refreshCoreSettingsMenu() }
             .onChange(of: emulator.hasManualSave) { _, _ in model.refreshCoreSettingsMenu() }
+            .onChange(of: cameraLid.enabled) { _, _ in model.refreshCoreSettingsMenu() }
+            .onChange(of: cameraLid.status) { _, _ in model.refreshCoreSettingsMenu() }
             .accessibilityIdentifier("coreSettingsPane")
     }
 }

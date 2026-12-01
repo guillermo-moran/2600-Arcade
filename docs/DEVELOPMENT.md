@@ -27,7 +27,7 @@ SELECT is the Atari console SELECT switch. Reset is an on-screen action in the p
 
 ## Duo and iPhone layout
 
-Content at least 600 pt wide uses the two-panel Duo cabinet. Smaller content uses the compact portrait cabinet, including a shorter-screen layout for iPhone SE. Ordinary iPhones are portrait-only. On iOS 27.1+, native `UIHingeInteraction` updates select the Duo posture. The outer display uses landscape. The inner display uses a full-size scene and counter-rotates the cabinet into a fixed tall canvas aligned with the hinge, including when the system scene turns sideways. Upright and upside-down device poses select the two ends of that axis; quarter-turns preserve the selected end. The legacy `UIRequiresFullScreen` compatibility mode is omitted because it scales the cabinet into a narrow viewport instead of preserving its physical orientation. Ordinary iPhones retain native portrait-only rotation. iPad support also provides a large-canvas preview of the Duo composition.
+Content at least 600 pt wide uses the two-panel Duo cabinet. Smaller content uses the compact portrait cabinet, including a shorter-screen layout for iPhone SE. On iOS 27.1+, native `UIHingeInteraction` updates select the Duo posture. The open Duo lays out the cabinet along the tall axis and rotates it to keep the emulator on the same physical half as the scene turns. In the landscape-right device pose, the emulator is on the left and the control deck is on the right. Native presentations use the same rotation and bounds. The closed outer display retains its landscape lid design. Ordinary iPhones remain portrait-only. iPad support provides a large-canvas preview of the cabinet.
 
 SwiftUI previews at the bottom of `CabinetView.swift` cover iPhone portrait, iPhone SE portrait, Duo unfolded, and the closed Duo lid.
 
@@ -135,3 +135,59 @@ Regenerate the bundled notices after updating vendored code:
 ```sh
 python3 Scripts/generate-license-notices.py
 ```
+
+## Native presentations and lid display power
+
+`ArcadeRootView` owns the shared `ArcadeModel`. The cabinet observes that model,
+and `ArcadeNativePresentations` bridges presentation state to a UIKit presenter.
+`ArcadeCabinetModal` hosts the Files picker and other native flows using the
+cabinet’s size and rotation. Presenting over the full window keeps the cabinet
+in the view hierarchy. Import completion updates the library and cancellation
+returns to the cabinet.
+
+On an active, closed Duo, the app disables the idle timer to keep the lid view
+awake. It also keeps the display awake while an enabled camera lid accessory is
+available and capturing. It restores the normal timer when the main scene
+becomes inactive/backgrounded or neither lid mode is active. Ordinary iPhones
+retain their usual idle behavior.
+
+**Settings → Camera-powered lid** is an opt-in Duo-only setting on iOS 27.1+,
+off by default. An in-screen arcade disclosure precedes the system camera
+permission prompt. It uses `RetroMenuPanel` with scrollable explanatory text and
+pinned Enable/Cancel actions, so it shares the cabinet's orientation and cannot
+be clipped by a system popover. The joystick chooses an action, A/X selects,
+and B/Y, SELECT, START, or Back cancels. Cancel is initially selected; underlying
+settings stay unchanged until the confirmation is dismissed. The
+camera indicator is visible and the active capture session increases battery
+use. The capture session runs only while the main Duo scene is open, active,
+and full screen. Disabling the option, closing Duo, or leaving the app releases
+the camera; reopening/foregrounding resumes it if the preference remains on.
+Denied permission or a failed camera start turns the option off and shows a
+status in the menu's help text.
+
+The full-screen check converts the main scene's bounds into the display's fixed
+coordinate space and compares them to the display bounds. It accepts either
+interface orientation and rejects split/resized scenes. Do not use
+`UIWindowScene.isFullScreen` here: that property is supported only on Mac
+Catalyst and prevents camera startup on iOS. The native Duo runtime test checks
+that a real open, active, full-size iOS scene reaches the camera-start path.
+
+`CameraLidDisplay.swift` serializes capture transitions away from the main
+thread. It installs only a video input and a discard-only video output: no
+microphone, sample-buffer consumer, recorder, file writer, or network upload.
+The persisted preference never starts capture until the main scene is eligible.
+`ArcadeHostingController` registers `UISceneAccessory.cameraCapture`, whose
+separate `CameraLidSceneDelegate` displays only `ClosedConsoleView`. That scene
+does not take the main scene's key-window focus or update its orientation,
+emulation, or app-phase state. Legacy main-scene migration skips accessory
+roles. No camera preview or gameplay is sent to the lid.
+
+iOS requires an active capture session even for static companion artwork and
+decides when the accessory is available. This is not a background or system
+Always-On Display feature. The simulator may lack a usable camera; permission,
+start failures, lifecycle transitions, preference persistence, rapid disable,
+and scene routing are covered with an injected camera session in native tests.
+See [Apple's scene accessory guidance](https://developer.apple.com/videos/play/tech-talks/111464/).
+
+The debug argument `--camera-lid-consent-preview` opens only the arcade
+disclosure for visual QA. It does not grant permission or start a camera.

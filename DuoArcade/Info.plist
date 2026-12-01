@@ -10,6 +10,7 @@
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundleVersion</key><string>1</string>
+    <key>NSCameraUsageDescription</key><string>Optional camera-powered lid mode uses a live camera session to let iOS display the static arcade lid on the outer screen. Camera images are not recorded or uploaded.</string>
     <key>LSRequiresIPhoneOS</key><true/>
     <key>UILaunchScreen</key><dict/>
     <key>UIApplicationSceneManifest</key>

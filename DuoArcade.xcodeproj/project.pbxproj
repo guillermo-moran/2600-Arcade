@@ -121,6 +121,7 @@
 		FDA83595A8DF219D8CC545B3 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD94E0BC99414C21888696 /* Vendor/Stella2014/stella/src/emucore/CartEFSC.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		FE75F9AF5AFEE3DA7A609750 /* Vendor/Stella2014/stella/src/emucore/Cart.cxx in Sources */ = {isa = PBXBuildFile; fileRef = C4B2FC1FAF272B798C45375D /* Vendor/Stella2014/stella/src/emucore/Cart.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		FEFE4FB3875250CC468EA938 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D38B3DDDE6E8AD058A364BA2 /* Vendor/Stella2014/stella/src/emucore/CartE0.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
+		A30000000000000000000001 /* CameraLidDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* CameraLidDisplay.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -251,6 +252,7 @@
 		F79CCECB94BA36C057D5B7F7 /* Vendor/Stella2014/stella/src/emucore/CartAR.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartAR.cxx; sourceTree = SOURCE_ROOT; };
 		F7D86C293023B3161012D50B /* Vendor/Stella2014/libretro-common/compat/fopen_utf8.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/compat/fopen_utf8.c"; sourceTree = SOURCE_ROOT; };
 		FBCA16EF5DFE0D494E4D0D30 /* DuoArcadeTests/AtariEmulatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcadeTests/AtariEmulatorTests.swift; sourceTree = SOURCE_ROOT; };
+		A30000000000000000000002 /* CameraLidDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraLidDisplay.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -296,6 +298,7 @@
 		A10000000000000000000013 /* DuoArcade */ = {
 			isa = PBXGroup;
 			children = (
+				A30000000000000000000002 /* CameraLidDisplay.swift */,
 				538172622E88789B43EBDD3A /* UI/RetroMenuPanel.swift */,
 				A10000000000000000000031 /* DuoArcadeApp.swift */,
 				A10000000000000000000032 /* CabinetView.swift */,
@@ -527,6 +530,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A30000000000000000000001 /* CameraLidDisplay.swift in Sources */,
 				F21A367340242C42960BDA6D /* UI/RetroMenuPanel.swift in Sources */,
 				772EA5C8D6CD74AB79530684 /* Vendor/Stella2014/stella/src/common/Base.cxx in Sources */,
 				82D94481A78367B7D1EC884E /* Vendor/Stella2014/stella/src/common/Sound.cxx in Sources */,

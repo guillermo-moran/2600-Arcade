@@ -1,10 +1,226 @@
 import XCTest
 import SwiftUI
+import AVFoundation
 @testable import DuoArcade
+
+@MainActor
+private final class TestLidCameraSession: LidCameraSession {
+    var authorization = AVAuthorizationStatus.notDetermined
+    var accessGranted = true
+    var failStart = false
+    var holdStart = false
+    var startGate: CheckedContinuation<Void, Never>?
+    var requests = 0
+    var starts = 0
+    var stops = 0
+    var isRunning = false
+
+    func requestAccess() async -> Bool {
+        requests += 1
+        authorization = accessGranted ? .authorized : .denied
+        return accessGranted
+    }
+
+    func start() async throws {
+        starts += 1
+        if failStart { throw NSError(domain: "LidCamera", code: 1, userInfo: [NSLocalizedDescriptionKey: "No test camera available."]) }
+        if holdStart { await withCheckedContinuation { startGate = $0 } }
+        isRunning = true
+    }
+
+    func stop() async { stops += 1; isRunning = false }
+}
 
 @MainActor
 final class AtariEmulatorTests: XCTestCase {
     private var directory: URL!
+
+    func testCameraLidIsOffByDefaultAndNeverRequestsCameraWithoutOptIn() async {
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        lid.updateEligibility(true)
+        await lid.waitForUpdate()
+        XCTAssertFalse(lid.enabled)
+        XCTAssertFalse(lid.cameraIsRunning)
+        XCTAssertEqual(camera.requests, 0)
+        XCTAssertEqual(camera.starts, 0)
+    }
+
+    func testCameraLidFullScreenGeometryRejectsMultitaskingAndAcceptsDisplayRotations() {
+        let display = CGRect(x: 0, y: 0, width: 669, height: 951)
+        XCTAssertTrue(CameraLidDisplay.fillsDisplay(sceneFrame: display, displayFrame: display))
+        let rotatedSpace = CGRect(x: 0, y: 0, width: 951, height: 669)
+        XCTAssertTrue(CameraLidDisplay.fillsDisplay(sceneFrame: rotatedSpace, displayFrame: rotatedSpace))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: CGRect(x: 0, y: 0, width: 330, height: 951), displayFrame: display))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: CGRect(x: 339, y: 0, width: 330, height: 951), displayFrame: display))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: CGRect(x: 0, y: 0, width: 669, height: 475), displayFrame: display))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: display.offsetBy(dx: 50, dy: 0), displayFrame: display))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: .zero, displayFrame: display))
+        XCTAssertFalse(CameraLidDisplay.fillsDisplay(sceneFrame: .infinite, displayFrame: display))
+    }
+
+    func testCameraLidExplainsWhichEligibilityConditionIsMissing() async {
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        await lid.setEnabled(true)
+        lid.updateEligibility(false, waitingReason: "Open Duo to use the lid display.")
+        XCTAssertEqual(lid.status, "Open Duo to use the lid display.")
+        lid.updateEligibility(false, waitingReason: "Make 2600 Arcade full screen on the inner display.")
+        XCTAssertEqual(lid.status, "Make 2600 Arcade full screen on the inner display.")
+        XCTAssertEqual(camera.requests, 0)
+        XCTAssertEqual(camera.starts, 0)
+        await lid.setEnabled(false)
+    }
+
+    func testCameraLidStartsOnlyWhenOpenAndActiveAndStopsOnEveryExit() async {
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        await lid.setEnabled(true)
+        XCTAssertTrue(lid.enabled)
+        XCTAssertEqual(camera.requests, 0, "Closed/inactive devices must not request camera access")
+        lid.updateEligibility(true)
+        await lid.waitForUpdate()
+        XCTAssertEqual(camera.requests, 1)
+        XCTAssertTrue(camera.isRunning)
+        XCTAssertTrue(lid.cameraIsRunning)
+        lid.reportAccessoryAvailability(true)
+        XCTAssertEqual(lid.status, "Lid display active. Camera in use.")
+        for _ in 0..<2 { // Folding and leaving the active scene use the same eligibility transition.
+            lid.updateEligibility(false)
+            await lid.waitForUpdate()
+            XCTAssertFalse(camera.isRunning)
+            XCTAssertFalse(lid.cameraIsRunning)
+            XCTAssertTrue(lid.enabled, "Keep the opt-in for the next foreground/open session")
+            lid.updateEligibility(true)
+            await lid.waitForUpdate()
+            XCTAssertTrue(camera.isRunning)
+        }
+        await lid.setEnabled(false)
+        XCTAssertFalse(camera.isRunning)
+        XCTAssertFalse(lid.cameraIsRunning)
+        XCTAssertEqual(camera.requests, 1)
+        XCTAssertEqual(lid.status, "Camera off.")
+    }
+
+    func testCameraLidDenialAndUnavailableCameraReturnToOff() async {
+        for failure in ["denied", "restricted", "no hardware"] {
+            let camera = TestLidCameraSession()
+            if failure == "denied" { camera.accessGranted = false }
+            else if failure == "restricted" { camera.authorization = .restricted }
+            else { camera.authorization = .authorized; camera.failStart = true }
+            let lid = CameraLidDisplay(camera: camera)
+            lid.updateEligibility(true)
+            await lid.setEnabled(true)
+            XCTAssertFalse(lid.enabled, failure)
+            XCTAssertFalse(lid.cameraIsRunning, failure)
+            XCTAssertFalse(camera.isRunning, failure)
+            XCTAssertEqual(camera.starts, failure == "no hardware" ? 1 : 0)
+            XCTAssertNotEqual(lid.status, "Camera off.", "Show the user why enabling failed")
+        }
+    }
+
+    func testDisablingCameraLidDuringStartCannotLeaveCameraRunning() async throws {
+        let camera = TestLidCameraSession()
+        camera.authorization = .authorized
+        camera.holdStart = true
+        let lid = CameraLidDisplay(camera: camera)
+        lid.updateEligibility(true)
+        let enable = Task { await lid.setEnabled(true) }
+        for _ in 0..<100 {
+            if camera.startGate != nil { break }
+            await Task.yield()
+        }
+        let gate = try XCTUnwrap(camera.startGate)
+        let disable = Task { await lid.setEnabled(false) }
+        for _ in 0..<100 {
+            if !lid.enabled { break }
+            await Task.yield()
+        }
+        XCTAssertFalse(lid.enabled)
+        gate.resume()
+        await enable.value
+        await disable.value
+        XCTAssertFalse(camera.isRunning)
+        XCTAssertFalse(lid.cameraIsRunning)
+        XCTAssertEqual(camera.starts, 1)
+    }
+
+    func testCameraLidPreferencePersistsButNeverStartsAtInitialization() async throws {
+        let name = "CameraLidTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera, defaults: defaults)
+        XCTAssertFalse(lid.enabled)
+        await lid.setEnabled(true)
+        let reopened = CameraLidDisplay(camera: camera, defaults: defaults)
+        XCTAssertTrue(reopened.enabled)
+        XCTAssertEqual(camera.starts, 0)
+        XCTAssertEqual(camera.requests, 0)
+        await reopened.setEnabled(false)
+        XCTAssertFalse(CameraLidDisplay(camera: camera, defaults: defaults).enabled)
+    }
+
+    func testCameraLidMenuRequiresDisclosureBeforeRequestingCamera() async throws {
+        guard #available(iOS 27.1, *) else { throw XCTSkip("Requires iOS 27.1") }
+        let oldHinge = ArcadeAppDelegate.hasHinge
+        defer { ArcadeAppDelegate.hasHinge = oldHinge }
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        let model = ArcadeModel(emulator: AtariEmulator(directory: directory.appending(path: "Library")), cameraLid: lid)
+        model.soundEnabled = false
+        model.showCoreSettings = true
+        ArcadeAppDelegate.hasHinge = false
+        XCTAssertFalse(model.coreSettingsMenuSections.flatMap(\.rows).contains { $0.id == "app.cameraLid" })
+        ArcadeAppDelegate.hasHinge = true
+        model.refreshCoreSettingsMenu()
+        model.settingsMenu.focus("app.cameraLid")
+        model.jump()
+        XCTAssertTrue(model.showCameraLidConsent)
+        XCTAssertFalse(lid.enabled)
+        XCTAssertEqual(camera.requests, 0)
+        XCTAssertEqual(model.cameraLidConsentMenu.selectedID, "lid.cancel")
+        model.move(0, vertical: -1)
+        XCTAssertEqual(model.cameraLidConsentMenu.selectedID, "lid.enable")
+        XCTAssertEqual(model.settingsMenu.selectedID, "app.cameraLid", "Consent navigation must not edit the settings behind it")
+        XCTAssertTrue(model.showCoreSettings)
+        model.faceButtonAction(.b)
+        XCTAssertFalse(model.showCameraLidConsent)
+        XCTAssertFalse(lid.enabled)
+        model.move(1)
+        XCTAssertTrue(model.showCameraLidConsent, "Joystick adjustment also goes through the disclosure")
+        model.startPause()
+        XCTAssertFalse(model.showCameraLidConsent)
+        XCTAssertTrue(model.showCoreSettings)
+        model.move(1)
+        model.consoleSelect()
+        XCTAssertFalse(model.showCameraLidConsent)
+        model.move(1)
+        model.faceButtonAction(.x) // Cancel is selected by default.
+        XCTAssertFalse(model.showCameraLidConsent)
+        XCTAssertFalse(lid.enabled)
+        model.move(1)
+        model.move(0, vertical: -1)
+        model.faceButtonAction(.a)
+        for _ in 0..<100 {
+            if lid.enabled { break }
+            await Task.yield()
+        }
+        await lid.waitForUpdate()
+        XCTAssertTrue(lid.enabled, "Only the explicit Enable action grants the opt-in")
+        XCTAssertFalse(model.showCameraLidConsent)
+        XCTAssertEqual(camera.requests, 0, "Capture still waits until Duo is open and active")
+        await lid.setEnabled(false)
+    }
+
+    func testCameraAccessoryHasAnIsolatedSceneAndLandscapeLid() throws {
+        guard #available(iOS 27.1, *) else { throw XCTSkip("Requires iOS 27.1") }
+        let accessory = ArcadeAppDelegate.configuration(for: .windowCameraCaptureAccessory)
+        XCTAssertTrue(accessory.delegateClass === CameraLidSceneDelegate.self)
+        let main = ArcadeAppDelegate.configuration(for: .windowApplication)
+        XCTAssertTrue(main.delegateClass === ArcadeSceneDelegate.self)
+        XCTAssertNotEqual(main.name, accessory.name)
+    }
 
     func testDuoRuntimeKeepsCabinetOnTallAxisAndFillsScene() async throws {
         guard #available(iOS 27.1, *) else { throw XCTSkip("Requires iOS 27.1") }
@@ -20,40 +236,163 @@ final class AtariEmulatorTests: XCTestCase {
         })
         let controller = try XCTUnwrap(scene.keyWindow?.rootViewController as? ArcadeHostingController)
         controller.applyOrientationPolicy()
+        for _ in 0..<30 {
+            if scene.effectiveGeometry.isInterfaceOrientationLocked { break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        XCTAssertTrue(scene.effectiveGeometry.isInterfaceOrientationLocked)
+        XCTAssertTrue(controller.prefersInterfaceOrientationLocked)
+        XCTAssertTrue(controller.cameraLidIsEligible, "A full-screen, active, open iOS Duo must reach camera startup without relying on the Mac Catalyst-only isFullScreen property")
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        lid.updateEligibility(controller.cameraLidIsEligible)
+        await lid.setEnabled(true)
+        XCTAssertEqual(camera.requests, 1)
+        XCTAssertTrue(camera.isRunning, "Exercise the capture path with the actual iOS scene eligibility")
+        await lid.setEnabled(false)
         let available = scene.effectiveGeometry.coordinateSpace.bounds.size
-        let state = ArcadeOrientationState.shared
         XCTAssertEqual(controller.view.bounds.size, available, "No narrow compatibility viewport")
-        let cabinet = state.cabinetSize(in: available)
-        XCTAssertLessThan(cabinet.width, cabinet.height, "The cabinet must retain the tall hinge axis")
-        let rotated = CGRect(origin: .zero, size: cabinet).applying(CGAffineTransform(rotationAngle: state.rotationDegrees * .pi / 180)).size
-        XCTAssertEqual(rotated.width, available.width, accuracy: 0.01)
-        XCTAssertEqual(rotated.height, available.height, accuracy: 0.01)
-        let expectedQuarterTurn: Double = available.width > available.height ? 90 : 0
-        XCTAssertEqual(abs(state.rotationDegrees).truncatingRemainder(dividingBy: 180), expectedQuarterTurn, "The cabinet must retain its physical hinge axis")
+        let cabinet = ArcadeOrientationState.shared.cabinetSize(in: available)
+        XCTAssertEqual(cabinet, CGSize(width: min(available.width, available.height), height: max(available.width, available.height)))
+        XCTAssertTrue(controller.view.transform.isIdentity)
     }
 
-    func testDuoAxisLockIgnoresQuarterTurnsAndAllowsHalfTurns() {
+    func testCabinetScreenStaysOnTheSamePhysicalHalfThroughEverySceneRotation() {
         let state = ArcadeOrientationState()
         state.isDuo = true
-        for orientation in [UIInterfaceOrientation.portrait, .landscapeLeft, .landscapeRight, .portraitUpsideDown] {
+        let poses: [(UIInterfaceOrientation, CGPoint)] = [
+            (.landscapeLeft, CGPoint(x: -1, y: 0)), // The user's landscape screenshot.
+            (.landscapeRight, CGPoint(x: 1, y: 0)),
+            (.portrait, CGPoint(x: 0, y: 1)),
+            (.portraitUpsideDown, CGPoint(x: 0, y: -1))
+        ]
+        for (orientation, expectedScreenEdge) in poses {
             state.interfaceOrientation = orientation
-            let available = orientation.isLandscape ? CGSize(width: 951, height: 669) : CGSize(width: 669, height: 951)
-            XCTAssertEqual(state.cabinetSize(in: available), CGSize(width: 669, height: 951))
-            state.deviceDidRotate(.portrait)
-            XCTAssertFalse(state.contentIsFlipped)
-            let degrees = state.rotationDegrees
-            state.deviceDidRotate(.landscapeLeft)
-            state.deviceDidRotate(.landscapeRight)
-            XCTAssertEqual(state.rotationDegrees, degrees)
-            state.deviceDidRotate(.portraitUpsideDown)
-            XCTAssertTrue(state.contentIsFlipped)
-            if orientation != .portraitUpsideDown {
-                XCTAssertEqual(state.rotationDegrees, degrees + 180)
-            }
+            let rotation = CGAffineTransform(rotationAngle: state.rotationDegrees * .pi / 180)
+            let screenEdge = CGPoint(x: 0, y: -1).applying(rotation)
+            XCTAssertEqual(screenEdge.x, expectedScreenEdge.x, accuracy: 0.0001)
+            XCTAssertEqual(screenEdge.y, expectedScreenEdge.y, accuracy: 0.0001)
         }
+        state.interfaceOrientation = .landscapeLeft
         state.isClosed = true
         XCTAssertEqual(state.rotationDegrees, 0)
-        XCTAssertEqual(state.cabinetSize(in: CGSize(width: 678, height: 466)), CGSize(width: 678, height: 466))
+        state.isClosed = false
+        state.isDuo = false
+        XCTAssertEqual(state.rotationDegrees, 0)
+    }
+
+    func testCameraConsentStaysInsideTheCabinetInsteadOfPresentingAPopover() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.keyWindow != nil })
+        let window = try XCTUnwrap(scene.keyWindow)
+        let original = window.rootViewController
+        let camera = TestLidCameraSession()
+        let lid = CameraLidDisplay(camera: camera)
+        let model = ArcadeModel(emulator: AtariEmulator(directory: directory.appending(path: "Library")), cameraLid: lid)
+        model.showCoreSettings = true
+        model.showCameraLidConsent = true
+        let host = ArcadeHostingController(rootView: ArcadeRootView(model: model))
+        window.rootViewController = host
+        defer {
+            model.cancelCameraLidConsent()
+            window.rootViewController = original
+        }
+        try await Task.sleep(for: .milliseconds(200))
+        host.view.layoutIfNeeded()
+        XCTAssertNil(host.presentedViewController, "No system popover can rotate or clip independently of the cabinet")
+        XCTAssertTrue(model.showCameraLidConsent)
+        XCTAssertEqual(camera.requests, 0)
+    }
+
+    func testLidKeepAwakeOnlyAppliesToAnActiveClosedDuo() {
+        let previous = UIApplication.shared.isIdleTimerDisabled
+        defer { UIApplication.shared.isIdleTimerDisabled = previous }
+        let state = ArcadeOrientationState()
+        state.scenePhase = .active
+        state.isClosed = true
+        XCTAssertFalse(state.keepsLidAwake, "Ordinary phones keep their normal idle policy")
+        state.isDuo = true
+        state.updateIdleTimer()
+        XCTAssertTrue(UIApplication.shared.isIdleTimerDisabled)
+        for phase in [ScenePhase.inactive, .background] {
+            state.scenePhase = phase
+            state.updateIdleTimer()
+            XCTAssertFalse(UIApplication.shared.isIdleTimerDisabled)
+        }
+        state.scenePhase = .active
+        state.isClosed = false
+        XCTAssertFalse(state.keepsLidAwake)
+        state.cameraLidIsActive = true
+        XCTAssertTrue(state.keepsLidAwake)
+        state.scenePhase = .background
+        XCTAssertFalse(state.keepsLidAwake)
+    }
+
+    func testROMImporterCompletionUsesTheSharedLibraryAndIgnoresCancellation() throws {
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.importingROM = true
+        model.finishROMImport(.failure(NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError)))
+        XCTAssertFalse(model.importingROM)
+        XCTAssertNil(emulator.errorMessage)
+        let source = directory.appending(path: "Import.a26")
+        try diagnosticData().write(to: source)
+        model.importingROM = true
+        model.finishROMImport(.success(source))
+        XCTAssertEqual(emulator.cartridges.count, 1)
+        XCTAssertEqual(model.librarySelectionIndex, 1)
+        XCTAssertTrue(model.showGames)
+        XCTAssertFalse(model.playing)
+        XCTAssertFalse(model.importingROM)
+    }
+
+    func testNativeFilePickerSharesTheCabinetSceneOrientation() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { scene in scene.windows.contains { $0.isKeyWindow } })
+        let window = try XCTUnwrap(scene.keyWindow)
+        let original = window.rootViewController
+        let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
+        let model = ArcadeModel(emulator: emulator)
+        let host = ArcadeHostingController(rootView: ArcadeRootView(model: model))
+        window.rootViewController = host
+        defer {
+            model.importingROM = false
+            host.dismiss(animated: false)
+            window.rootViewController = original
+        }
+        try await Task.sleep(for: .milliseconds(300))
+        let orientationBeforeImport = scene.interfaceOrientation
+        model.importingROM = true
+        for _ in 0..<40 {
+            if host.presentedViewController != nil { break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let presented = try XCTUnwrap(host.presentedViewController)
+        try await Task.sleep(for: .milliseconds(500))
+        func findPicker(_ controller: UIViewController) -> UIDocumentPickerViewController? {
+            if let picker = controller as? UIDocumentPickerViewController { return picker }
+            for child in controller.children {
+                if let found = findPicker(child) { return found }
+            }
+            return nil
+        }
+        let picker = try XCTUnwrap(findPicker(presented))
+        XCTAssertTrue(picker.view.window === window)
+        XCTAssertEqual(scene.interfaceOrientation, orientationBeforeImport)
+        let state = ArcadeOrientationState.shared
+        let expectedTransform = CGAffineTransform(rotationAngle: state.rotationDegrees * .pi / 180)
+        let origin = picker.view.convert(CGPoint.zero, to: window)
+        let right = picker.view.convert(CGPoint(x: 1, y: 0), to: window)
+        XCTAssertEqual(right.x - origin.x, expectedTransform.a, accuracy: 0.001)
+        XCTAssertEqual(right.y - origin.y, expectedTransform.b, accuracy: 0.001)
+        if state.locksCabinetAxis {
+            XCTAssertEqual(picker.view.bounds.size, state.cabinetSize(in: window.bounds.size))
+        }
+        model.importingROM = false
+        for _ in 0..<30 {
+            if host.presentedViewController == nil { break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        XCTAssertNil(host.presentedViewController)
     }
 
     func testNativeSceneSupportsFullSizeDuoWhilePhonesStayPortrait() {
@@ -69,6 +408,7 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertEqual(controller.supportedInterfaceOrientations, .portrait)
         ArcadeAppDelegate.hasHinge = true
         XCTAssertEqual(controller.supportedInterfaceOrientations, .all)
+        XCTAssertEqual(controller.preferredInterfaceOrientationForPresentation, ArcadeOrientationState.shared.interfaceOrientation)
         ArcadeAppDelegate.hingeIsClosed = true
         XCTAssertEqual(controller.supportedInterfaceOrientations, .landscape)
     }

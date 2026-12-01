@@ -46,7 +46,8 @@ A little inspiration from [this tweet by Josh Dance](https://x.com/JoshDance/sta
 - **Pick up where you left off.** A manual save slot per game, separate autosaves, and automatic resume when you reopen a game.
 - **Settings with arcade controls.** Move through the menu with the joystick. Tweak palettes, frame blending, audio filtering, and more with the cabinet buttons.
 - **A cabinet that feels like a cabinet.** Metallic button rims, domed caps, bright reflections, a textured deck, and warm, faded trim.
-- **Built around the fold.** The Duo lid has its own landscape design. The open cabinet stays aligned with the hinge; partially folding the device adds perspective to the controls.
+- **Built around the fold.** The Duo lid has its own landscape design. The open cabinet keeps its screen and controls on fixed physical halves; partially folding the device adds perspective to the controls. The closed lid stays awake while the app is active on that display.
+- **An optional companion lid.** On Duo with iOS 27.1+, **Settings → Camera-powered lid** can show the lid artwork on the outer screen while the console is open. It's off by default, with an arcade confirmation you can navigate using the joystick and buttons. iOS requires camera permission and a live camera session for this feature; nothing is recorded or uploaded.
 - **Regular iPhones welcome.** A compact portrait layout keeps the same controls and finish, including on smaller phones.
 
 ## Press Start

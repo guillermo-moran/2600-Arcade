@@ -20,7 +20,7 @@ enum CabinetTrim {
 }
 
 struct CabinetView: View {
-    @StateObject private var model = ArcadeModel()
+    @ObservedObject var model: ArcadeModel
     @State private var isPartiallyFolded = false
     @State private var isClosed = false
     @Environment(\.scenePhase) private var scenePhase
@@ -73,16 +73,7 @@ struct CabinetView: View {
         .onChange(of: model.showHelp) { _, showing in
             if showing { model.playing = false; model.move(0) }
         }
-        .sheet(isPresented: $model.showHelp) { helpSheet }
-        .sheet(isPresented: $model.showLibrary) { CabinetSettingsView(model: model, emulator: model.emulator) }
-        .sheet(isPresented: $model.showLicenses) {
-            NavigationStack {
-                ArcadeLicensesView()
-                    .toolbar { ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { model.showLicenses = false }.tint(CabinetInk.yellow)
-                    } }
-            }
-        }
+
     }
 
     private func screen(duo: Bool) -> some View {
@@ -151,7 +142,11 @@ struct CabinetView: View {
         }.padding(.horizontal, 18)
     }
 
-    private var helpSheet: some View {
+}
+
+struct CabinetHelpView: View {
+    @ObservedObject var model: ArcadeModel
+    var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 25) {
                 Text("SMALL SCREEN.\nBIG ARCADE ENERGY.")
@@ -210,7 +205,7 @@ struct ClosedConsoleView: View {
                             CabinetTrim.teal.frame(height: 3)
                         }.frame(maxWidth: .infinity)
                     }
-                    .padding(.leading, 28 * unit)
+                    .padding(.leading, 45 * unit)
                     Spacer(minLength: 10)
                     ZStack {
                         PixelInvader().fill(.black.opacity(0.9))
@@ -305,7 +300,7 @@ struct PixelInvader: Shape {
     }
 }
 
-#Preview("iPhone · portrait", traits: .fixedLayout(width: 393, height: 852)) { CabinetView() }
-#Preview("iPhone SE · portrait", traits: .fixedLayout(width: 375, height: 667)) { CabinetView() }
-#Preview("iPhone Duo · unfolded", traits: .fixedLayout(width: 780, height: 1000)) { CabinetView() }
+#Preview("iPhone · portrait", traits: .fixedLayout(width: 393, height: 852)) { CabinetView(model: ArcadeModel()) }
+#Preview("iPhone SE · portrait", traits: .fixedLayout(width: 375, height: 667)) { CabinetView(model: ArcadeModel()) }
+#Preview("iPhone Duo · unfolded", traits: .fixedLayout(width: 780, height: 1000)) { CabinetView(model: ArcadeModel()) }
 #Preview("iPhone Duo · closed", traits: .fixedLayout(width: 678, height: 466)) { ClosedConsoleView().background(CabinetInk.black) }

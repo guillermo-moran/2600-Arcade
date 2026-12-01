@@ -96,6 +96,7 @@ struct RetroMenuPanel: View {
     @ObservedObject var controller: RetroMenuController
     var onBack: () -> Void
     var controlHint = "STICK: MOVE / CHANGE"
+    var message: String? = nil
 
     private var rows: [RetroMenuRow] { sections.flatMap(\.rows) }
 
@@ -113,6 +114,19 @@ struct RetroMenuPanel: View {
                 }
                 .foregroundStyle(CabinetInk.cream).padding(.horizontal, 14)
                 .overlay(alignment: .bottom) { Rectangle().fill(CabinetInk.yellow.opacity(0.4)).frame(height: 1) }
+
+                if let message {
+                    ScrollView {
+                        Text(message)
+                            .font(.system(size: compact ? 12 : 14, design: .monospaced))
+                            .foregroundStyle(CabinetInk.cream.opacity(0.85))
+                            .lineSpacing(4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(18)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityIdentifier("retroMenuMessage")
+                }
 
                 ScrollViewReader { proxy in
                     ScrollView {
@@ -139,6 +153,9 @@ struct RetroMenuPanel: View {
                     }
                     .onChange(of: sections) { _, _ in controller.configure(rows) }
                 }
+                // Confirmation prose scrolls independently; its actions stay
+                // visible even on short displays or with larger text sizes.
+                .frame(maxHeight: message == nil ? .infinity : CGFloat(rows.count * 52 + 20))
 
                 VStack(alignment: .leading, spacing: 5) {
                     if geometry.size.height > 330, let hint = rows.first(where: { $0.id == controller.selectedID })?.help, !hint.isEmpty {
