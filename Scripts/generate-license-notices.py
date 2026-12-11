@@ -12,12 +12,15 @@ for path in sorted((root / 'Vendor/Stella2014').rglob('*')):
         if not re.search(r'copyright|permission is (?:hereby )?granted|redistribution and use|public domain', block, re.I):
             continue
         # The common Stella notice is reproduced below; RSA's extra block is
-        # retained separately. Individual upstream files stay unchanged.
+        # retained separately.
         if 'Bradford W. Mott' in block and 'Stella Team' in block and 'See the file' in block:
             continue
         blocks.setdefault(block.strip(), []).append(str(path.relative_to(root)))
 
-header = '''2600 Arcade — Third-party copyright and license notices
+archive_license = root / 'Vendor/LibArchive'
+archive_notices = '\n\n'.join((archive_license / name).read_text() for name in ('LICENSE', 'COPYING.libarchive'))
+
+header = f'''2600 Arcade — Third-party copyright and license notices
 
 STELLA 2014 / LIBRETRO
 Copyright (c) 1995-2014 by Bradford W. Mott, Stephen Anthony
@@ -27,8 +30,7 @@ Source: https://github.com/libretro/stella2014-libretro
 Snapshot: 7d1361e407e63f29e52892655069e5fb4096e691
 License: GNU GPL version 2; full text is supplied as License.txt.
 Individual upstream grants, including any later-version permissions, remain
-intact in the corresponding source. The vendored snapshot is unmodified by
-this frontend. New frontend and build files are outside Vendor/Stella2014.
+intact in the corresponding source.
 
 This program is provided WITHOUT ANY WARRANTY, including merchantability or
 fitness for a particular purpose. You may redistribute and modify it under
@@ -51,7 +53,11 @@ to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 No commercial game ROMs are bundled. ROM import does not grant rights to games.
 
-UPSTREAM SOURCE-NOTICE INVENTORY
+LIBARCHIVE-SWIFT 0.1.11 / LIBARCHIVE
+https://github.com/kmworks/libarchive-swift
+
+{archive_notices}
+STELLA UPSTREAM SOURCE-NOTICE INVENTORY
 The following original blocks also cover optional/platform-specific files in
 the distributed source snapshot; their inclusion does not imply runtime use.
 All original per-file notices are retained in the vendored source tree.

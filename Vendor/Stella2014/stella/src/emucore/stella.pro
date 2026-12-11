@@ -3087,12 +3087,6 @@
 "Cartridge.Rarity" "Hack"
 ""
 
-"Cartridge.MD5" "c3472fa98c3b452fa2fd37d1c219fb6f"
-"Cartridge.Manufacturer" "Atari, Carla Meninsky - Sears"
-"Cartridge.ModelNo" "CX2637 - 49-75158"
-"Cartridge.Name" "Dodge 'Em (1980) (Atari) [a]"
-""
-
 "Cartridge.MD5" "dd17711a30ad60109c8beace0d4a76e8"
 "Cartridge.Name" "Karate (Unknown) (PAL)"
 "Display.YStart" "20"
@@ -14173,12 +14167,6 @@
 "Cartridge.Name" "Joustpong (06-07-2002) (Kirk Israel) (PD)"
 ""
 
-"Cartridge.MD5" "10f62443f1ae087dc588a77f9e8f43e9"
-"Cartridge.Manufacturer" "Atari, Carla Meninsky"
-"Cartridge.ModelNo" "CX2637, CX2637P"
-"Cartridge.Name" "Dodge 'Em (1980) (Atari) (PAL) [fixed]"
-""
-
 "Cartridge.MD5" "bfa58198c6b9cd8062ee76a2b38e9b33"
 "Cartridge.Name" "20 Sprites at Once Demo 4 (PD)"
 ""
@@ -14881,12 +14869,6 @@
 "Cartridge.Manufacturer" "Parker Brothers, Dawn Stockbridge"
 "Cartridge.ModelNo" "PB5910"
 "Cartridge.Name" "Strawberry Shortcake - Musical Match-Ups (1983) (Parker Bros) (PAL)"
-""
-
-"Cartridge.MD5" "83bdc819980db99bf89a7f2ed6a2de59"
-"Cartridge.Manufacturer" "Atari, Carla Meninsky - Sears"
-"Cartridge.ModelNo" "CX2637 - 49-75158"
-"Cartridge.Name" "Dodge 'Em (1980) (Atari) [fixed]"
 ""
 
 "Cartridge.MD5" "ce17325834bf8b0a0d0d8de08478d436"
@@ -17628,10 +17610,6 @@
 "Cartridge.Name" "Escape Demo (PD)"
 ""
 
-"Cartridge.MD5" "d28afe0517a046265c418181fa9dd9a1"
-"Cartridge.Name" "Dodge 'Em (Unknown) (PAL)"
-""
-
 "Cartridge.MD5" "679d30c7886b283cbe1db4e7dbe5f2a6"
 "Cartridge.Manufacturer" "Colin Hughes"
 "Cartridge.Name" "Puzzle (Colin Hughes) (PD)"
@@ -19818,12 +19796,6 @@
 "Cartridge.MD5" "6ccd8ca17a0e4429b446cdcb66327bf1"
 "Cartridge.Name" "RPG Engine (12-05-2003) (Paul Slocum) (PD)"
 "Display.Phosphor" "YES"
-""
-
-"Cartridge.MD5" "a5e9ed3033fb2836e80aa7a420376788"
-"Cartridge.Manufacturer" "Atari, Carla Meninsky"
-"Cartridge.ModelNo" "CX2637, CX2637P"
-"Cartridge.Name" "Dodge 'Em (1980) (Atari) (PAL)"
 ""
 
 "Cartridge.MD5" "d90205e29bb73a4cdf28ea7662ba0c3c"

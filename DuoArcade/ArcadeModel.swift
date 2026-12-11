@@ -5,12 +5,60 @@ enum ArcadeFaceButton: String, CaseIterable {
     case a = "A", b = "B", x = "X", y = "Y"
 }
 
+struct CartridgeMenu {
+    enum Page: String { case actions, saves, confirmDelete }
+
+    let cartridge: AtariCartridge
+    var page: Page = .actions
+    var saves: [AtariSaveEntry] = []
+
+    var title: String {
+        switch page {
+        case .actions: "Cartridge"
+        case .saves: "Load save state"
+        case .confirmDelete: "Delete ROM?"
+        }
+    }
+
+    var sections: [RetroMenuSection] {
+        let rows: [RetroMenuRow]
+        switch page {
+        case .actions:
+            rows = [
+                RetroMenuRow(id: "start", title: "Start", help: "Continue from the latest save, or start a new game."),
+                RetroMenuRow(id: "saves", title: "Load save state"),
+                RetroMenuRow(id: "delete", title: "Delete ROM"),
+                RetroMenuRow(id: "back", title: "Back")
+            ]
+        case .saves:
+            rows = saves.map { save in
+                let name = save.slot == .manual ? "Manual save" : "Autosave"
+                let date = save.savedAt.formatted(date: .abbreviated, time: .shortened)
+                return RetroMenuRow(id: save.slot.rawValue, title: "\(name) · \(date)")
+            } + [RetroMenuRow(id: "back", title: "Back")]
+        case .confirmDelete:
+            rows = [RetroMenuRow(id: "back", title: "Cancel"), RetroMenuRow(id: "confirm", title: "Delete ROM")]
+        }
+        return [RetroMenuSection(id: "cartridge", title: cartridge.name, rows: rows)]
+    }
+
+    var message: String? {
+        switch page {
+        case .saves where saves.isEmpty: "No saved states for this ROM yet."
+        case .confirmDelete: "Remove this ROM from your library? Your original file and saved states will be kept."
+        default: nil
+        }
+    }
+}
+
 @MainActor
 final class ArcadeModel: ObservableObject {
     let emulator: AtariEmulator
     let cameraLid: CameraLidDisplay
     let settingsMenu = RetroMenuController()
     let pauseMenu = RetroMenuController()
+    let cartridgeMenuControls = RetroMenuController()
+    @Published private(set) var cartridgeMenu: CartridgeMenu?
     let cameraLidConsentMenu = RetroMenuController()
     @Published var showPauseMenu = false
     private var settingsReturnToPause = false
@@ -43,6 +91,7 @@ final class ArcadeModel: ObservableObject {
     private var inputContext: String {
         if showCameraLidConsent { return "camera-consent" }
         if showLicenses { return "licenses" }
+        if let cartridgeMenu { return "cartridge." + cartridgeMenu.page.rawValue }
         if showPauseMenu { return "pause" }
         if showCoreSettings { return "settings" }
         return atariMode ? (showGames ? "library" : "game") : "mockup"
@@ -57,6 +106,8 @@ final class ArcadeModel: ObservableObject {
         settingsMenu.onFocus = { [weak self] in self?.haptic() }
         pauseMenu.onActivate = { [weak self] id in self?.activatePauseRow(id) }
         pauseMenu.onFocus = { [weak self] in self?.haptic() }
+        cartridgeMenuControls.onActivate = { [weak self] id in self?.activateCartridgeRow(id) }
+        cartridgeMenuControls.onFocus = { [weak self] in self?.haptic() }
         cameraLidConsentMenu.onActivate = { [weak self] id in
             if id == "lid.enable" { self?.confirmCameraLid() }
             else { self?.cancelCameraLidConsent() }
@@ -89,6 +140,10 @@ final class ArcadeModel: ObservableObject {
     deinit { timer?.invalidate() }
 
     func tick() {
+        if cartridgeMenu != nil {
+            if emulator.errorMessage == nil { cartridgeMenuControls.tick() } else { cartridgeMenuControls.resetInput() }
+            return
+        }
         if showCameraLidConsent {
             guard !showHelp, !showLibrary, !showLicenses, !importingROM, emulator.errorMessage == nil else { cameraLidConsentMenu.resetInput(); return }
             cameraLidConsentMenu.tick()
@@ -126,6 +181,10 @@ final class ArcadeModel: ObservableObject {
 
     func move(_ direction: CGFloat, vertical: CGFloat = 0) {
         self.direction = direction
+        if cartridgeMenu != nil {
+            if emulator.errorMessage == nil { cartridgeMenuControls.move(x: direction, y: vertical) }
+            return
+        }
         if showCameraLidConsent {
             guard !showHelp, !showLibrary, !showLicenses, !importingROM, emulator.errorMessage == nil else { cameraLidConsentMenu.resetInput(); return }
             cameraLidConsentMenu.move(x: direction, y: vertical)
@@ -156,6 +215,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func jump() {
+        if cartridgeMenu != nil { cartridgeMenuControls.activate(); return }
         if showCameraLidConsent { cameraLidConsentMenu.activate(); return }
         if showLicenses { return }
         if showPauseMenu { pauseMenu.activate(); return }
@@ -172,11 +232,12 @@ final class ArcadeModel: ObservableObject {
     }
 
     func startPause() {
+        if cartridgeMenu != nil { backFromCartridgeMenu(); return }
         if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showCoreSettings { closeCoreSettings(); return }
         if atariMode {
-            if showGames { activateLibrarySelection(); return }
+            if showGames { activateLibrarySelection(showCartridgeMenu: true); return }
             guard emulator.loadedName != nil else { openGameLibrary(); return }
             if showPauseMenu { resumeLoadedGame() } else { openPauseMenu() }
         } else {
@@ -213,6 +274,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func secondaryAction() {
+        if cartridgeMenu != nil { backFromCartridgeMenu(); return }
         if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showPauseMenu { resumeLoadedGame() }
@@ -228,6 +290,7 @@ final class ArcadeModel: ObservableObject {
     }
 
     func consoleSelect() {
+        if cartridgeMenu != nil { backFromCartridgeMenu(); return }
         if showCameraLidConsent { cancelCameraLidConsent(); return }
         if showLicenses { showLicenses = false; return }
         if showCoreSettings { closeCoreSettings(); return }
@@ -310,6 +373,8 @@ final class ArcadeModel: ObservableObject {
     }
 
     func openGameLibrary() {
+        cartridgeMenu = nil
+        cartridgeMenuControls.resetInput()
         showPauseMenu = false
         settingsReturnToPause = false
         pauseMenu.resetInput()
@@ -321,11 +386,11 @@ final class ArcadeModel: ObservableObject {
         move(0)
     }
 
-    func finishROMImport(_ result: Result<URL, Error>) {
+    func finishROMImport(_ result: Result<URL, Error>) async {
         importingROM = false
         switch result {
         case .success(let url):
-            emulator.importROM(from: url)
+            await emulator.importROM(from: url)
             if emulator.errorMessage == nil,
                let index = emulator.cartridges.firstIndex(where: { $0.id == emulator.loadedCartridgeID }) {
                 libraryIndex = index + 1
@@ -342,13 +407,13 @@ final class ArcadeModel: ObservableObject {
     var librarySelectionIndex: Int { ((libraryIndex % libraryItemCount) + libraryItemCount) % libraryItemCount }
 
     func cycleLibrary(_ step: Int) {
-        guard libraryItemCount > 1, !showCoreSettings else { return }
+        guard !emulator.processingImport, libraryItemCount > 1, !showCoreSettings, cartridgeMenu == nil else { return }
         withAnimation(.easeOut(duration: 0.18)) { libraryIndex += step }
         haptic()
     }
 
-    func activateLibrarySelection() {
-        guard atariMode, showGames, !importingROM, !showHelp, !showLibrary, !showCoreSettings else { return }
+    func activateLibrarySelection(showCartridgeMenu: Bool = false) {
+        guard !emulator.processingImport, atariMode, showGames, cartridgeMenu == nil, !importingROM, !showHelp, !showLibrary, !showCoreSettings, emulator.errorMessage == nil else { return }
         libraryDirection = 0
         let selectedIndex = librarySelectionIndex
         haptic()
@@ -361,15 +426,66 @@ final class ArcadeModel: ObservableObject {
             settingsMenu.resetInput()
             showCoreSettings = true
         }
-        else { playCartridge(emulator.cartridges[selectedIndex - 1]) }
+        else {
+            let cartridge = emulator.cartridges[selectedIndex - 1]
+            if showCartridgeMenu { presentCartridgeMenu(CartridgeMenu(cartridge: cartridge), focus: "start") }
+            else { playCartridge(cartridge) }
+        }
     }
 
-    func playCartridge(_ cartridge: AtariCartridge) {
+    private func presentCartridgeMenu(_ menu: CartridgeMenu, focus: String? = nil) {
+        cartridgeMenuControls.resetInput()
+        cartridgeMenuControls.configure(menu.sections.flatMap(\.rows))
+        if let focus { cartridgeMenuControls.focus(focus) }
+        cartridgeMenu = menu
+    }
+
+    func backFromCartridgeMenu() {
+        guard var menu = cartridgeMenu, emulator.errorMessage == nil else { return }
+        if menu.page == .actions { openGameLibrary(); return }
+        let focus = menu.page == .saves ? "saves" : "delete"
+        menu.page = .actions
+        presentCartridgeMenu(menu, focus: focus)
+    }
+
+    private func activateCartridgeRow(_ id: String) {
+        guard var menu = cartridgeMenu, emulator.errorMessage == nil else { return }
+        switch (menu.page, id) {
+        case (_, "back"):
+            backFromCartridgeMenu()
+        case (.actions, "start"):
+            playCartridge(menu.cartridge)
+        case (.actions, "saves"):
+            do {
+                menu.saves = try emulator.availableSaves(for: menu.cartridge)
+                menu.page = .saves
+                presentCartridgeMenu(menu, focus: menu.saves.first?.slot.rawValue ?? "back")
+            } catch { emulator.errorMessage = "Could not read saved states: \(error.localizedDescription)" }
+        case (.saves, _):
+            if let save = menu.saves.first(where: { $0.slot.rawValue == id }) {
+                playCartridge(menu.cartridge, restoring: save.slot)
+            }
+        case (.actions, "delete"):
+            menu.page = .confirmDelete
+            presentCartridgeMenu(menu, focus: "back")
+        case (.confirmDelete, "confirm"):
+            let index = librarySelectionIndex
+            if emulator.deleteCartridge(menu.cartridge) {
+                libraryIndex = min(index, emulator.cartridges.count)
+                openGameLibrary()
+            }
+        default: break
+        }
+    }
+
+    func playCartridge(_ cartridge: AtariCartridge, restoring slot: AtariSaveSlot? = nil) {
         showPauseMenu = false
         playing = false
         atariMode = true
-        emulator.open(cartridge)
+        emulator.open(cartridge, restoring: slot)
         if emulator.errorMessage == nil {
+            cartridgeMenu = nil
+            cartridgeMenuControls.resetInput()
             showGames = false
             playing = true
         }

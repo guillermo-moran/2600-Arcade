@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A2600ABC0000000000000006 /* ArchiveFixtures in Resources */ = {isa = PBXBuildFile; fileRef = A2600ABC0000000000000007 /* ArchiveFixtures */; };
+		A2600ABC0000000000000003 /* LibArchive in Frameworks */ = {isa = PBXBuildFile; productRef = A2600ABC0000000000000002 /* LibArchive */; };
 		02946C4BEEDD033C4275BF0C /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 28771171EBD57BF8C4B33E47 /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		079D6465FAE3BDB7205F080F /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx in Sources */ = {isa = PBXBuildFile; fileRef = BC3F0716E018FF23F33D8BF2 /* Vendor/Stella2014/stella/src/emucore/CartDPCPlus.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		08321C3149E7D7E54774AEE8 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 2BB243CF417FC505EE18BBD9 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
@@ -49,6 +51,7 @@
 		6241213D510676CD0E22B8C6 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D585AF26891C731D6B3F7F26 /* Vendor/Stella2014/stella/src/emucore/MindLink.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		62931CF2101DEB055739B419 /* Vendor/Stella2014/stella/src/emucore/TIA.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 55215BAEED953C2C3969C4FB /* Vendor/Stella2014/stella/src/emucore/TIA.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		6D050244ECCBB5CD7C848C85 /* DuoArcade/Emulation/AtariEmulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */; };
+		A2600ABC0000000000000004 /* DuoArcade/Emulation/CartridgeImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2600ABC0000000000000005 /* DuoArcade/Emulation/CartridgeImport.swift */; };
 		6D5C1D20BC5686E38F5B1585 /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx in Sources */ = {isa = PBXBuildFile; fileRef = D27ECF4C493CECD4F0D866CC /* Vendor/Stella2014/stella/src/emucore/CartFE.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		6E420785F926FDEE2D187908 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 03EA707149354CA2B34D7952 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
 		6E8E58E038D62ABCE8ACABAC /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx in Sources */ = {isa = PBXBuildFile; fileRef = 84E1C7D2DC08C3ACB86A375D /* Vendor/Stella2014/stella/src/emucore/CartWD.cxx */; settings = {COMPILER_FLAGS = "-O2 -fno-strict-overflow"; }; };
@@ -135,6 +138,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A2600ABC0000000000000007 /* ArchiveFixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = DuoArcadeTests/ArchiveFixtures; sourceTree = SOURCE_ROOT; };
 		0291D71582202076F0C6A8D3 /* Vendor/Stella2014/stella/src/emucore/CartEF.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/CartEF.cxx; sourceTree = SOURCE_ROOT; };
 		03EA707149354CA2B34D7952 /* Vendor/Stella2014/stella/src/emucore/Driving.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Driving.cxx; sourceTree = SOURCE_ROOT; };
 		04B99DB5519FA6B74E2A1B71 /* Vendor/Stella2014/stella/src/emucore/StateManager.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/StateManager.cxx; sourceTree = SOURCE_ROOT; };
@@ -144,6 +148,7 @@
 		1E14354742EA4FCDDCC8B4E8 /* DuoArcade/Emulation/DuoColorTest.a26 */ = {isa = PBXFileReference; lastKnownFileType = file; path = DuoArcade/Emulation/DuoColorTest.a26; sourceTree = SOURCE_ROOT; };
 		23CEF6DB6D9EA4D5421D1F75 /* Vendor/Stella2014/stella/src/emucore/Paddles.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Paddles.cxx; sourceTree = SOURCE_ROOT; };
 		24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcade/Emulation/AtariEmulator.swift; sourceTree = SOURCE_ROOT; };
+		A2600ABC0000000000000005 /* DuoArcade/Emulation/CartridgeImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoArcade/Emulation/CartridgeImport.swift; sourceTree = SOURCE_ROOT; };
 		28771171EBD57BF8C4B33E47 /* Vendor/Stella2014/stella/src/emucore/Cart0840.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart0840.cxx; sourceTree = SOURCE_ROOT; };
 		2BB243CF417FC505EE18BBD9 /* Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Vendor/Stella2014/stella/src/emucore/Cart4A50.cxx; sourceTree = SOURCE_ROOT; };
 		2BFFA92AC1105E9E0702C72E /* Vendor/Stella2014/libretro-common/file/file_path.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "Vendor/Stella2014/libretro-common/file/file_path.c"; sourceTree = SOURCE_ROOT; };
@@ -267,6 +272,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2600ABC0000000000000003 /* LibArchive in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,6 +420,7 @@
 				76C0DF084CBA1F6B71116683 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c */,
 				32FB502840CFF9EF56845451 /* DuoArcade/Emulation/AtariBridge.cpp */,
 				24BFF9446C30F5327A675BF5 /* DuoArcade/Emulation/AtariEmulator.swift */,
+				A2600ABC0000000000000005 /* DuoArcade/Emulation/CartridgeImport.swift */,
 				7FEADFA4BC0773981FD0F104 /* DuoArcade/Emulation/AtariScreen.swift */,
 				1E14354742EA4FCDDCC8B4E8 /* DuoArcade/Emulation/DuoColorTest.a26 */,
 				527A0B018C3949AFE288FCE1 /* DuoArcade/Emulation/StellaLicense.txt */,
@@ -424,6 +431,7 @@
 		EAAE789B36D1E7B06384C6B8 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				A2600ABC0000000000000007 /* ArchiveFixtures */,
 				FBCA16EF5DFE0D494E4D0D30 /* DuoArcadeTests/AtariEmulatorTests.swift */,
 			);
 			name = Tests;
@@ -463,6 +471,9 @@
 			dependencies = (
 			);
 			name = DuoArcade;
+			packageProductDependencies = (
+				A2600ABC0000000000000002 /* LibArchive */,
+			);
 			productName = DuoArcade;
 			productReference = A10000000000000000000010 /* DuoArcade.app */;
 			productType = "com.apple.product-type.application";
@@ -491,6 +502,9 @@
 				Base,
 			);
 			mainGroup = A10000000000000000000004;
+			packageReferences = (
+				A2600ABC0000000000000001 /* libarchive-swift */,
+			);
 			productRefGroup = A10000000000000000000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -506,6 +520,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2600ABC0000000000000006 /* ArchiveFixtures in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -632,6 +647,7 @@
 				13A083FCDAB81E85B157C016 /* Vendor/Stella2014/libretro-common/vfs/vfs_implementation.c in Sources */,
 				2720435C30D0E721E4B0524D /* DuoArcade/Emulation/AtariBridge.cpp in Sources */,
 				6D050244ECCBB5CD7C848C85 /* DuoArcade/Emulation/AtariEmulator.swift in Sources */,
+				A2600ABC0000000000000004 /* DuoArcade/Emulation/CartridgeImport.swift in Sources */,
 				877CEC88C73484CEA301D7C0 /* DuoArcade/Emulation/AtariScreen.swift in Sources */,
 				A10000000000000000000021 /* DuoArcadeApp.swift in Sources */,
 				A10000000000000000000022 /* CabinetView.swift in Sources */,
@@ -691,6 +707,7 @@
 		A10000000000000000000011 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -713,6 +730,7 @@
 		A10000000000000000000014 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -762,6 +780,7 @@
 		A10000000000000000000015 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -837,6 +856,22 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A2600ABC0000000000000001 /* libarchive-swift */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kmworks/libarchive-swift.git";
+			requirement = {kind = exactVersion; version = 0.1.11; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A2600ABC0000000000000002 /* LibArchive */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2600ABC0000000000000001 /* libarchive-swift */;
+			productName = LibArchive;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000001 /* Project object */;
 }

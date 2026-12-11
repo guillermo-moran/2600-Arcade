@@ -78,10 +78,10 @@ struct ArcadeRootView: View {
         if ProcessInfo.processInfo.arguments.contains("--closed-console-preview") {
             ClosedConsoleView()
         } else {
-            CabinetView(model: model)
+            CabinetView(model: model, alignsToFold: orientation.locksCabinetAxis)
         }
         #else
-        CabinetView(model: model)
+        CabinetView(model: model, alignsToFold: orientation.locksCabinetAxis)
         #endif
     }
 }
@@ -189,13 +189,13 @@ private final class ArcadeModalPresenter: UIViewController, UIDocumentPickerDele
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        if let url = urls.first { model?.finishROMImport(.success(url)) }
+        if let url = urls.first { Task { await model?.finishROMImport(.success(url)) } }
         else { model?.importingROM = false }
         scheduleUpdate()
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        model?.finishROMImport(.failure(NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError)))
+        model?.importingROM = false
         scheduleUpdate()
     }
 

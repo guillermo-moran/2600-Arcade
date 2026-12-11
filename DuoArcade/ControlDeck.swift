@@ -121,11 +121,11 @@ struct ControlDeck: View {
                 model.move(0)
             })
         .accessibilityLabel("Joystick")
-        .accessibilityValue(model.showPauseMenu ? "Up and down choose a pause menu action." : model.showCoreSettings ? "Up and down choose a setting. Left and right change its value." : model.atariMode && model.showGames ? "Move left or right to choose a game" : model.atariMode ? "Drag in any direction to move" : "Drag left or right to move")
+        .accessibilityValue(model.cartridgeMenu != nil ? "Up and down choose a cartridge action." : model.showPauseMenu ? "Up and down choose a pause menu action." : model.showCoreSettings ? "Up and down choose a setting. Left and right change its value." : model.atariMode && model.showGames ? "Move left or right to choose a game" : model.atariMode ? "Drag in any direction to move" : "Drag left or right to move")
         .accessibilityAdjustableAction { direction in
-            if model.showPauseMenu {
-                model.pauseMenu.move(x: 0, y: direction == .increment ? 1 : -1)
-                model.pauseMenu.resetInput()
+            if model.cartridgeMenu != nil || model.showPauseMenu {
+                model.move(0, vertical: direction == .increment ? 1 : -1)
+                model.move(0)
                 return
             }
             if model.showCoreSettings {
@@ -148,7 +148,7 @@ struct ControlDeck: View {
         let diameter = max(46, 80 * unit)
         let menu = model.showCoreSettings || model.showPauseMenu || model.showGames
         let primaryHint = menu ? "Select" : model.atariMode ? "Fire" : "Jump"
-        let secondaryHint = model.showCoreSettings || model.showPauseMenu ? "Back" : primaryHint
+        let secondaryHint = model.cartridgeMenu != nil || model.showCoreSettings || model.showPauseMenu ? "Back" : primaryHint
         return VStack(spacing: duo ? 5 : 6) {
             HStack(spacing: duo ? 22 : 16) {
                 arcadeButton("A", color: CabinetInk.red, diameter: diameter, hint: primaryHint, heldAction: { model.faceButtonHeld(.a, pressed: $0) }) { model.faceButtonAction(.a) }

@@ -21,18 +21,24 @@ enum CabinetTrim {
 
 struct CabinetView: View {
     @ObservedObject var model: ArcadeModel
+    var alignsToFold = false
     @State private var isPartiallyFolded = false
     @State private var isClosed = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         GeometryReader { geometry in
-            let duo = geometry.size.width >= 600
+            let duo = alignsToFold || geometry.size.width >= 600
             let cabinetWidth = min(geometry.size.width - (duo ? 44 : 16), 900)
             let cabinetHeight = min(duo ? 1050 : 770, geometry.size.height - (duo ? 32 : 18))
+            let hingeHeight: CGFloat = duo ? 24 : 16
             // Reserve enough room for the physical-style controls on shorter iPhones.
             let phoneScreenFraction: CGFloat = geometry.size.height < 700 ? 0.50 : 0.56
-            let screenHeight = duo ? cabinetHeight * 0.54 : min(cabinetWidth * 1.05, cabinetHeight * phoneScreenFraction)
+            let screenHeight = if alignsToFold {
+                upperPanelHeight(in: geometry, cabinetHeight: cabinetHeight, hingeHeight: hingeHeight)
+            } else {
+                duo ? cabinetHeight * 0.54 : min(cabinetWidth * 1.05, cabinetHeight * phoneScreenFraction)
+            }
             ZStack {
                 CabinetInk.black.ignoresSafeArea()
                 RadialGradient(colors: [Color.white.opacity(0.045), .clear], center: .top, startRadius: 10, endRadius: 700)
@@ -41,18 +47,15 @@ struct CabinetView: View {
                     ClosedConsoleView()
                 } else {
                     VStack(spacing: 0) {
-                        VStack(spacing: 0) {
-                            screen(duo: duo)
-                                .frame(height: screenHeight)
-                            hinge.frame(height: duo ? 24 : 16)
-                            ControlDeck(model: model, duo: duo, isPartiallyFolded: isPartiallyFolded)
-                                .frame(height: cabinetHeight - screenHeight - (duo ? 24 : 16))
-                        }
-                        .frame(width: cabinetWidth, height: cabinetHeight)
-                        .padding(.bottom, duo ? 12 : 6)
+                        screen(duo: duo)
+                            .frame(height: screenHeight)
+                        hinge.frame(height: hingeHeight)
+                        ControlDeck(model: model, duo: duo, isPartiallyFolded: isPartiallyFolded)
+                            .frame(height: cabinetHeight - screenHeight - hingeHeight)
                     }
-                    .padding(.top, duo ? 12 : 4)
-                    .padding(.bottom, 8)
+                    .frame(width: cabinetWidth, height: cabinetHeight)
+                    .padding(.top, alignsToFold ? 0 : (duo ? 12 : 4))
+                    .padding(.bottom, alignsToFold ? 0 : (duo ? 20 : 14))
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -74,6 +77,19 @@ struct CabinetView: View {
             if showing { model.playing = false; model.move(0) }
         }
 
+    }
+
+    private func upperPanelHeight(in geometry: GeometryProxy, cabinetHeight: CGFloat, hingeHeight: CGFloat) -> CGFloat {
+        let midpoint = geometry.size.height / 2
+        var foldY = midpoint
+        if #available(iOS 27.1, *),
+           let fold = geometry.reservedRegions(kind: .division, options: .includeInactive)
+               .first(where: { $0.frame.width > $0.frame.height }) {
+            foldY = fold.frame.midY
+        }
+        // The cabinet is centered in the display. Align the middle of its hinge band to the fold.
+        let cabinetTop = midpoint - cabinetHeight / 2
+        return min(max(0, foldY - cabinetTop - hingeHeight / 2), cabinetHeight - hingeHeight)
     }
 
     private func screen(duo: Bool) -> some View {
@@ -151,7 +167,7 @@ struct CabinetHelpView: View {
             VStack(alignment: .leading, spacing: 25) {
                 Text("SMALL SCREEN.\nBIG ARCADE ENERGY.")
                     .font(.system(size: 30, weight: .black, design: .rounded)).foregroundStyle(CabinetInk.cream)
-                Text(model.atariMode ? "In the library, move the joystick left or right and press any cabinet button to select. Choose Import to add an Atari 2600 .a26 or .bin cartridge. The system test is an original cartridge: hold FIRE for a white screen and a tone; move the stick to change the playfield colors." : "Barrel Run is an interactive cabinet mockup. Move the runner, jump, and watch the barrels roll.")
+                Text(model.atariMode ? "In the library, move the joystick left or right. Press a face button to play a highlighted ROM, or press START for its cartridge menu. Choose Import to add .a26 or .bin cartridges, individually or from a ZIP or RAR archive. The system test is an original cartridge: hold FIRE for a white screen and a tone; move the stick to change the playfield colors." : "Barrel Run is an interactive cabinet mockup. Move the runner, jump, and watch the barrels roll.")
                     .foregroundStyle(.white.opacity(0.7))
                 ForEach(model.atariMode ? [("arcade.stick", "JOYSTICK", "Drag in any direction. Supports diagonals."), ("a.circle.fill", "A / B / X / Y", "Hold any face button to fire."), ("line.3.horizontal", "SELECT", "Press the Atari SELECT switch."), ("pause.circle.fill", "START", "Pause for Resume, Reset, saves, Settings, and Game Library.")] : [("arcade.stick", "JOYSTICK", "Drag left or right to move."), ("a.circle.fill", "A / B / X / Y", "Jump. Each jump adds 100 points."), ("line.3.horizontal", "SELECT", "Open cabinet settings."), ("pause.circle.fill", "START", "Pause or resume the cabinet.")], id: \.0) { row in
                     HStack(spacing: 18) {
@@ -302,5 +318,5 @@ struct PixelInvader: Shape {
 
 #Preview("iPhone · portrait", traits: .fixedLayout(width: 393, height: 852)) { CabinetView(model: ArcadeModel()) }
 #Preview("iPhone SE · portrait", traits: .fixedLayout(width: 375, height: 667)) { CabinetView(model: ArcadeModel()) }
-#Preview("iPhone Duo · unfolded", traits: .fixedLayout(width: 780, height: 1000)) { CabinetView(model: ArcadeModel()) }
+#Preview("iPhone Duo · unfolded", traits: .fixedLayout(width: 780, height: 1000)) { CabinetView(model: ArcadeModel(), alignsToFold: true) }
 #Preview("iPhone Duo · closed", traits: .fixedLayout(width: 678, height: 466)) { ClosedConsoleView().background(CabinetInk.black) }

@@ -11,6 +11,7 @@ DerivedData/
 *.ipa
 *.xcarchive/
 *.xcresult/
+*.xcappdata/
 *.dSYM/
 *.dSYM.zip
 *.hmap
@@ -31,6 +32,7 @@ xcuserdata/
 
 # Local signing material and environment files
 *.p12
+*.p8
 *.mobileprovision
 *.provisionprofile
 .env
@@ -43,10 +45,18 @@ xcuserdata/
 ROMs/
 Cartridges/
 SaveStates/
-*.a26
-*.bin
+*.[aA]26
+*.[bB][iI][nN]
+*.[zZ][iI][pP]
+*.[rR][aA][rR]
 # This original CC0 diagnostic ROM is part of the app
-!DuoArcade/Emulation/DuoColorTest.a26
+!/DuoArcade/Emulation/DuoColorTest.a26
+# Archive import tests use these fixtures
+!/DuoArcadeTests/ArchiveFixtures/*.zip
+!/DuoArcadeTests/ArchiveFixtures/*.rar
+
+# Private partnership proposal and supporting screenshots
+/Licensing/
 
 # Scratch screenshots; the README gallery in docs/images stays versioned
 /Previews/

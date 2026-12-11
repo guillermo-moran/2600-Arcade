@@ -1,0 +1,15 @@
+{
+  "originHash" : "714ff74a8606254ed53ed27203f1b62361b26981ff027088623c5717dc3d59c9",
+  "pins" : [
+    {
+      "identity" : "libarchive-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kmworks/libarchive-swift.git",
+      "state" : {
+        "revision" : "69a947c0e5bf4e940a6ac998a8fab3165d5b97f6",
+        "version" : "0.1.11"
+      }
+    }
+  ],
+  "version" : 3
+}

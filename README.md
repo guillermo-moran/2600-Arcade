@@ -59,17 +59,17 @@ You'll need **Xcode 27.2** to build the Duo hinge integration. The app targets *
 3. Select **iPhone Duo**, **iPhone 18 Pro**, or another iPhone simulator.
 4. Run. For a physical device, set your signing team first.
 
-The Stella core is already vendored in the repository. There are no package downloads or JIT requirements.
+The Stella core is already vendored in the repository. Xcode fetches the pinned LibArchive package on the first build for ZIP and RAR support.
 
 ## Bring your own cartridges
 
 ```text
        [ IMPORT ]   [ YOUR GAMES ]   [ SETTINGS ]
                          ▲
-                 joystick + any button
+               play · START for options
 ```
 
-Choose **Import**, pick an uncompressed `.a26` or `.bin` file from Files, and it joins your library. Supported file sizes are **2 KB–512 KB**. Imports stay on the device between launches; importing a game doesn't start it automatically.
+Choose **Import** in the library and pick an `.a26`, `.bin`, `.zip`, or `.rar` file from Files. Archives can contain several games in folders. Each regular `.a26` or `.bin` file becomes a cartridge under its own name. Each ROM must be **2 KB–512 KB** unpacked, with up to **64 MB** of ROM data per archive. The last imported game is highlighted and ready to play.
 
 No commercial ROMs are included. There is an original **Duo Color Test** diagnostic cartridge for development: launch with `--atari-diagnostic` to see color bars, change colors with the stick, and hold fire for a white screen and a tone.
 
@@ -82,7 +82,7 @@ No commercial ROMs are included. There is an original **Duo Color Test** diagnos
 | **SELECT** | Atari SELECT switch |
 | **START / PAUSE** | Open the on-screen pause menu; press again to resume |
 
-In the **library**, left/right browses and any cabinet button selects. In **Settings**, up/down moves between rows, left/right changes values, and **A/X** select. **B/Y** go back. **SELECT**, **START**, and **Back / Exit** also return to the previous menu. Touch controls work too.
+In the **library**, move left/right to highlight a ROM. Press a face button to play, or press **START** for its cartridge menu. **Start** resumes the newest saved state or starts a new game. **Load save state** lets you choose a dated autosave or manual save. **Delete ROM** asks for confirmation and removes the imported copy. Your source file and saved states are kept. In **Settings**, up/down moves between rows, left/right changes values, and **A/X** select. **B/Y** go back. **SELECT**, **START**, and **Back / Exit** also return to the previous menu. Touch controls work too.
 
 ### Save the good run
 

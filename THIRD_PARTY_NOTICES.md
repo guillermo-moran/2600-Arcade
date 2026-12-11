@@ -13,12 +13,16 @@ Third-party notices and broader per-file grants remain in effect.
 - License: GNU General Public License version 2. Some files separately permit
   later GPL versions; those permissions are preserved. The upstream license
   remains at `Vendor/Stella2014/stella/license.txt`.
-- The complete upstream snapshot is in `Vendor/Stella2014` and has not been
-  modified by this frontend. The native frontend, save-state bridge, SwiftUI UI,
-  build definitions, and source-packaging scripts are maintained outside that tree.
+- The vendored source is in `Vendor/Stella2014`. The native frontend, save-state
+  bridge, SwiftUI UI, build definitions, and source-packaging scripts are maintained
+  outside that tree.
 - Stella is statically linked into the app. No core or commercial ROM downloads
   occur at runtime. This program is provided without any warranty, including
   merchantability or fitness for a particular purpose; see the GPL text.
+
+## Archive import
+
+2600 Arcade uses libarchive-swift 0.1.11 to unpack ZIP and RAR files. Its BSD 2-Clause license and upstream libarchive notices are in `Vendor/LibArchive` and the bundled `ThirdPartyNotices.txt`. [Package source and build scripts](https://github.com/kmworks/libarchive-swift/tree/0.1.11)
 
 ## Additional upstream notices
 

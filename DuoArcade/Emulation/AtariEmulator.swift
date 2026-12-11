@@ -28,7 +28,12 @@ struct StellaCoreOption: Identifiable {
     }
 }
 
-enum AtariSaveSlot: String { case manual, automatic }
+enum AtariSaveSlot: String, CaseIterable { case automatic, manual }
+
+struct AtariSaveEntry {
+    let slot: AtariSaveSlot
+    let savedAt: Date
+}
 
 private struct AtariSaveState: Codable {
     static let coreVersion = "stella2014-7d1361e-state1"
@@ -170,41 +175,90 @@ final class AtariEmulator: NSObject, ObservableObject {
         }
     }
 
-    func importROM(from url: URL) {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+    @Published private(set) var processingImport = false
+
+    func importROM(from url: URL) async {
+        guard !processingImport else { return }
+        processingImport = true
+        defer { processingImport = false }
+        var added: [AtariCartridge] = []
+        var changedCore = false
         do {
-            guard ["a26", "bin"].contains(url.pathExtension.lowercased()) else {
-                throw CartridgeError.message("Choose an uncompressed .a26 or .bin Atari 2600 cartridge.")
+            let roms = try await Task.detached(priority: .userInitiated) {
+                try CartridgeImport.read(from: url)
+            }.value
+            for rom in roms {
+                let cartridge = AtariCartridge(id: UUID(), name: rom.name)
+                changedCore = true
+                try load(rom.data, name: rom.name)
+                try rom.data.write(to: directory.appending(path: cartridge.fileName), options: .atomic)
+                added.append(cartridge)
+                if roms.count > 1 { await Task.yield() }
             }
-            let attributes = try url.resourceValues(forKeys: [.fileSizeKey, .isRegularFileKey])
-            guard attributes.isRegularFile == true, let count = attributes.fileSize, (2048...524288).contains(count) else {
-                throw CartridgeError.message("Cartridges must be regular files between 2 KB and 512 KB.")
-            }
-            let data = try Data(contentsOf: url)
-            let cartridge = AtariCartridge(id: UUID(), name: url.deletingPathExtension().lastPathComponent)
-            try load(data, name: cartridge.name)
-            let destination = directory.appending(path: cartridge.fileName)
-            try data.write(to: destination, options: .atomic)
-            let updated = cartridges + [cartridge]
-            do {
-                try JSONEncoder().encode(updated).write(to: directory.appending(path: "library.json"), options: .atomic)
-            } catch {
-                try? FileManager.default.removeItem(at: destination)
-                throw error
-            }
+            let updated = cartridges + added
+            try JSONEncoder().encode(updated).write(to: directory.appending(path: "library.json"), options: .atomic)
             cartridges = updated
-            loadedCartridgeID = cartridge.id
-        } catch { errorMessage = error.localizedDescription }
+            loadedCartridgeID = added.last?.id
+        } catch {
+            for cartridge in added {
+                try? FileManager.default.removeItem(at: directory.appending(path: cartridge.fileName))
+            }
+            if changedCore { unloadCartridge() }
+            errorMessage = error.localizedDescription
+        }
     }
 
-    func open(_ cartridge: AtariCartridge) {
+    func open(_ cartridge: AtariCartridge, restoring slot: AtariSaveSlot? = nil) {
         do {
             try load(Data(contentsOf: directory.appending(path: cartridge.fileName)), name: cartridge.name)
             loadedCartridgeID = cartridge.id
-            try resumeLatestState()
+            guard let hash = loadedROMHash else { return }
+            if let slot {
+                try restore(readState(slot, romHash: hash))
+            } else if let latest = try savedStates(for: hash).first {
+                try restore(latest.state)
+            }
         }
         catch { errorMessage = error.localizedDescription }
+    }
+
+    func availableSaves(for cartridge: AtariCartridge) throws -> [AtariSaveEntry] {
+        let data = try Data(contentsOf: directory.appending(path: cartridge.fileName))
+        return try savedStates(for: Self.digest(data)).map { AtariSaveEntry(slot: $0.slot, savedAt: $0.state.savedAt) }
+    }
+
+    func deleteCartridge(_ cartridge: AtariCartridge) -> Bool {
+        guard let index = cartridges.firstIndex(where: { $0.id == cartridge.id }) else { return false }
+        let url = directory.appending(path: cartridge.fileName)
+        do {
+            try FileManager.default.removeItem(at: url)
+        } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            // A missing copy can still have a library entry to remove.
+        } catch {
+            errorMessage = "Could not delete ROM: \(error.localizedDescription)"
+            return false
+        }
+        if loadedCartridgeID == cartridge.id { unloadCartridge() }
+        cartridges.remove(at: index)
+        do {
+            try JSONEncoder().encode(cartridges).write(to: directory.appending(path: "library.json"), options: .atomic)
+        } catch {
+            // Startup also filters missing ROMs, including after an interrupted deletion.
+            errorMessage = "ROM deleted. Could not update the library index: \(error.localizedDescription)"
+        }
+        return true
+    }
+
+    private func unloadCartridge() {
+        isRunning = false
+        DA2600Unload()
+        loadedCartridgeID = nil
+        loadedName = nil
+        loadedROMHash = nil
+        image = nil
+        frameCount = 0
+        hasManualSave = false
+        stateMessage = nil
     }
 
     func loadDiagnostic() {
@@ -228,8 +282,9 @@ final class AtariEmulator: NSObject, ObservableObject {
             loadedName = nil; image = nil
             throw CartridgeError.message(String(cString: DA2600Error()))
         }
-        loadedROMHash = Self.digest(data)
-        hasManualSave = FileManager.default.fileExists(atPath: stateURL(.manual).path)
+        let hash = Self.digest(data)
+        loadedROMHash = hash
+        hasManualSave = FileManager.default.fileExists(atPath: stateURL(.manual, romHash: hash).path)
         loadedName = name; image = nil; frameCount = 0; errorMessage = nil; audioMessage = nil
         activeColorDepth = coreSettings["stella2014_color_depth"]
         // Warm up TIA detection before presenting the first video frame.
@@ -244,9 +299,9 @@ final class AtariEmulator: NSObject, ObservableObject {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
-    private func stateURL(_ slot: AtariSaveSlot) -> URL {
+    private func stateURL(_ slot: AtariSaveSlot, romHash: String) -> URL {
         directory.appending(path: "SaveStates", directoryHint: .isDirectory)
-            .appending(path: (loadedROMHash ?? "unloaded") + "-" + slot.rawValue + ".json")
+            .appending(path: romHash + "-" + slot.rawValue + ".json")
     }
 
     @discardableResult
@@ -262,7 +317,7 @@ final class AtariEmulator: NSObject, ObservableObject {
             let state = AtariSaveState(version: 1, core: AtariSaveState.coreVersion, romSHA256: romHash,
                                        payloadSHA256: Self.digest(payload), savedAt: Date(), frameCount: frameCount,
                                        payload: payload, preview: image?.pngData())
-            let url = stateURL(slot)
+            let url = stateURL(slot, romHash: romHash)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(state).write(to: url, options: .atomic)
             if slot == .manual { hasManualSave = true; stateMessage = "State saved." }
@@ -274,15 +329,15 @@ final class AtariEmulator: NSObject, ObservableObject {
         }
     }
 
-    private func readState(_ slot: AtariSaveSlot) throws -> AtariSaveState {
-        let url = stateURL(slot)
+    private func readState(_ slot: AtariSaveSlot, romHash: String) throws -> AtariSaveState {
+        let url = stateURL(slot, romHash: romHash)
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
         guard let size = values.fileSize, size > 0, size <= 12 * 1024 * 1024 else {
             throw CartridgeError.message("The save file is invalid.")
         }
         let state = try JSONDecoder().decode(AtariSaveState.self, from: Data(contentsOf: url))
         guard state.version == 1, state.core == AtariSaveState.coreVersion,
-              state.romSHA256 == loadedROMHash, !state.payload.isEmpty, state.payload.count <= 4 * 1024 * 1024,
+              state.romSHA256 == romHash, !state.payload.isEmpty, state.payload.count <= 4 * 1024 * 1024,
               Self.digest(state.payload) == state.payloadSHA256 else {
             throw CartridgeError.message("This save is damaged or belongs to a different game or core version.")
         }
@@ -306,11 +361,11 @@ final class AtariEmulator: NSObject, ObservableObject {
 
     @discardableResult
     func loadState() -> Bool {
-        guard loadedROMHash != nil else { return false }
+        guard let loadedROMHash else { return false }
         // Loading from the menu is paused; don't autosave the timeline being
         // replaced until after validating the requested save.
         do {
-            let state = try readState(.manual)
+            let state = try readState(.manual, romHash: loadedROMHash)
             isRunning = false
             try restore(state)
             return true
@@ -320,15 +375,14 @@ final class AtariEmulator: NSObject, ObservableObject {
         }
     }
 
-    private func resumeLatestState() throws {
-        let slots: [AtariSaveSlot] = [.automatic, .manual]
-        var candidates: [AtariSaveState] = []
+    private func savedStates(for hash: String) throws -> [(slot: AtariSaveSlot, state: AtariSaveState)] {
+        var candidates: [(slot: AtariSaveSlot, state: AtariSaveState)] = []
         var lastError: Error?
-        for slot in slots where FileManager.default.fileExists(atPath: stateURL(slot).path) {
-            do { candidates.append(try readState(slot)) } catch { lastError = error }
+        for slot in AtariSaveSlot.allCases where FileManager.default.fileExists(atPath: stateURL(slot, romHash: hash).path) {
+            do { candidates.append((slot, try readState(slot, romHash: hash))) } catch { lastError = error }
         }
-        if let latest = candidates.max(by: { $0.savedAt < $1.savedAt }) { try restore(latest) }
-        else if let lastError { throw lastError }
+        if candidates.isEmpty, let lastError { throw lastError }
+        return candidates.sorted { $0.state.savedAt > $1.state.savedAt }
     }
 
     func move(x: CGFloat, y: CGFloat) {
@@ -388,7 +442,7 @@ final class AtariEmulator: NSObject, ObservableObject {
     }
 }
 
-private enum CartridgeError: LocalizedError {
+enum CartridgeError: LocalizedError {
     case message(String)
     var errorDescription: String? { if case .message(let text) = self { return text }; return nil }
 }

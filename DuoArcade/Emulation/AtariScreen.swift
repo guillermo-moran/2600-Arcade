@@ -10,8 +10,15 @@ struct AtariScreen: View {
         GeometryReader { geometry in
             ZStack {
                 Color.black
-                if model.showCameraLidConsent {
+                if emulator.processingImport {
+                    ProgressView("Importing…").tint(CabinetInk.cream).foregroundStyle(CabinetInk.cream)
+                } else if model.showCameraLidConsent {
                     CameraLidConsentPane(model: model)
+                } else if let menu = model.cartridgeMenu {
+                    RetroMenuPanel(title: menu.title, sections: menu.sections,
+                                   controller: model.cartridgeMenuControls, onBack: model.backFromCartridgeMenu,
+                                   controlHint: "STICK: CHOOSE", message: menu.message)
+                        .accessibilityIdentifier("cartridgeMenu")
                 } else if model.showPauseMenu {
                     AtariPausePane(model: model, emulator: emulator)
                 } else if model.showCoreSettings {

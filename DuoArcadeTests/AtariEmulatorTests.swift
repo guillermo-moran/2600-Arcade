@@ -327,18 +327,18 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertFalse(state.keepsLidAwake)
     }
 
-    func testROMImporterCompletionUsesTheSharedLibraryAndIgnoresCancellation() throws {
+    func testROMImporterCompletionUsesTheSharedLibraryAndIgnoresCancellation() async throws {
         let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
         let model = ArcadeModel(emulator: emulator)
         model.soundEnabled = false
         model.importingROM = true
-        model.finishROMImport(.failure(NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError)))
+        await model.finishROMImport(.failure(NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError)))
         XCTAssertFalse(model.importingROM)
         XCTAssertNil(emulator.errorMessage)
         let source = directory.appending(path: "Import.a26")
         try diagnosticData().write(to: source)
         model.importingROM = true
-        model.finishROMImport(.success(source))
+        await model.finishROMImport(.success(source))
         XCTAssertEqual(emulator.cartridges.count, 1)
         XCTAssertEqual(model.librarySelectionIndex, 1)
         XCTAssertTrue(model.showGames)
@@ -440,12 +440,12 @@ final class AtariEmulatorTests: XCTestCase {
         try XCTUnwrap(FileManager.default.contentsOfDirectory(at: library.appending(path: "SaveStates"), includingPropertiesForKeys: nil).first { $0.lastPathComponent.hasSuffix("-manual.json") })
     }
 
-    func testStatesRestoreExactMachineAndAutoResumeAfterRelaunch() throws {
+    func testStatesRestoreExactMachineAndAutoResumeAfterRelaunch() async throws {
         let library = directory.appending(path: "Library")
         let source = directory.appending(path: "Saved.a26")
         try diagnosticData().write(to: source)
         let emulator = AtariEmulator(directory: library)
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         let cartridge = try XCTUnwrap(emulator.cartridges.first)
         XCTAssertTrue(emulator.saveState())
         let manual = try coreState()
@@ -476,12 +476,12 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertEqual(try coreState(), manual, "The manual checkpoint survives autosaves and relaunch")
     }
 
-    func testDamagedWrongGameAndWrongVersionStatesPreserveCurrentProgress() throws {
+    func testDamagedWrongGameAndWrongVersionStatesPreserveCurrentProgress() async throws {
         let library = directory.appending(path: "Library")
         let source = directory.appending(path: "Valid.a26")
         try diagnosticData().write(to: source)
         let emulator = AtariEmulator(directory: library)
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         XCTAssertTrue(emulator.saveState())
         let url = try manualStateFile(in: library)
         let originalFile = try Data(contentsOf: url)
@@ -506,13 +506,13 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertTrue(emulator.loadState())
     }
 
-    func testStatesAreIsolatedPerROMAndMenuActionsUseCabinetControls() throws {
+    func testStatesAreIsolatedPerROMAndMenuActionsUseCabinetControls() async throws {
         let library = directory.appending(path: "Library")
         let source = directory.appending(path: "First.a26")
         let rom = try diagnosticData()
         try rom.write(to: source)
         let emulator = AtariEmulator(directory: library)
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         let model = ArcadeModel(emulator: emulator)
         model.soundEnabled = false
         model.libraryIndex = model.settingsLibraryIndex
@@ -535,7 +535,7 @@ final class AtariEmulatorTests: XCTestCase {
         otherROM[1000] ^= 1
         let otherSource = directory.appending(path: "Other.a26")
         try otherROM.write(to: otherSource)
-        emulator.importROM(from: otherSource)
+        await emulator.importROM(from: otherSource)
         XCTAssertFalse(emulator.hasManualSave, "Another ROM must never inherit the first game's manual checkpoint")
         XCTAssertEqual(emulator.frameCount, 3)
         XCTAssertFalse(emulator.loadState())
@@ -682,12 +682,12 @@ final class AtariEmulatorTests: XCTestCase {
         model.playing = false
     }
 
-    func testImportPersistsCartridgeAndCanReopen() throws {
+    func testImportPersistsCartridgeAndCanReopen() async throws {
         let source = directory.appending(path: "My Test.bin")
         try diagnosticData().write(to: source)
         let library = directory.appending(path: "Library")
         let emulator = AtariEmulator(directory: library)
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         XCTAssertNil(emulator.errorMessage)
         XCTAssertEqual(emulator.loadedName, "My Test")
         XCTAssertNotNil(emulator.image)
@@ -705,24 +705,71 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertEqual(reopened.loadedCartridgeID, stored.id)
     }
 
-    func testInvalidImportsDoNotEnterLibrary() throws {
+    private func archiveFixture(_ name: String) throws -> URL {
+        try XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: nil, subdirectory: "ArchiveFixtures"))
+    }
+
+    func testImportCompressedZIPAndRARThroughLibrary() async throws {
+        let library = directory.appending(path: "Library")
+        let emulator = AtariEmulator(directory: library)
+        let model = ArcadeModel(emulator: emulator)
+        let expectedData = try diagnosticData()
+
+        // Both fixtures compress the original diagnostic ROM. The ZIP also has
+        // cover art, a double extension, macOS metadata and a symbolic link.
+        await model.finishROMImport(.success(try archiveFixture("collection.zip")))
+        XCTAssertNil(emulator.errorMessage)
+        XCTAssertEqual(emulator.cartridges.map(\.name), ["First", "Second"])
+        XCTAssertEqual(model.librarySelectionIndex, 2)
+        await model.finishROMImport(.success(try archiveFixture("diagnostic.rar")))
+        XCTAssertNil(emulator.errorMessage)
+        XCTAssertEqual(model.librarySelectionIndex, 3)
+        XCTAssertEqual(emulator.loadedName, "ColorTest")
+        XCTAssertFalse(emulator.isRunning)
+
+        let reopened = AtariEmulator(directory: library)
+        XCTAssertEqual(reopened.cartridges.map(\.name), ["First", "Second", "ColorTest"])
+        for cartridge in reopened.cartridges {
+            XCTAssertEqual(try Data(contentsOf: library.appending(path: cartridge.fileName)), expectedData)
+        }
+    }
+
+    func testArchiveRequiresValidInnerExtensionAndUnpackedSize() async throws {
+        let library = directory.appending(path: "Library")
+        let emulator = AtariEmulator(directory: library)
+        await emulator.importROM(from: try archiveFixture("diagnostic.rar"))
+        let original = try XCTUnwrap(emulator.cartridges.first)
+        let index = library.appending(path: "library.json")
+        let before = try Data(contentsOf: index)
+        for (fixture, message) in [("unsupported.zip", "no .a26 or .bin"),
+                                   ("unsupported.rar", "no .a26 or .bin"),
+                                   ("oversized.zip", "512 KB")] {
+            await emulator.importROM(from: try archiveFixture(fixture))
+            XCTAssertTrue(emulator.errorMessage?.contains(message) == true, "\(fixture): \(emulator.errorMessage ?? "no error")")
+            XCTAssertEqual(emulator.cartridges.map(\.id), [original.id])
+            XCTAssertEqual(try Data(contentsOf: index), before)
+            XCTAssertEqual(emulator.loadedCartridgeID, original.id)
+        }
+    }
+
+    func testInvalidImportsDoNotEnterLibrary() async throws {
         let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
         for (name, count) in [("tiny.bin", 8), ("large.a26", 524289), ("archive.zip", 4096)] {
             let source = directory.appending(path: name)
             try Data(repeating: 0, count: count).write(to: source)
-            emulator.importROM(from: source)
+            await emulator.importROM(from: source)
             XCTAssertNotNil(emulator.errorMessage)
             XCTAssertTrue(emulator.cartridges.isEmpty)
             XCTAssertNil(emulator.loadedName)
         }
     }
 
-    func testClockAdvancesAndPauseFreezesFrames() throws {
+    func testClockAdvancesAndPauseFreezesFrames() async throws {
         let source = directory.appending(path: "Clock.a26")
         try diagnosticData().write(to: source)
         let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
         emulator.muted = true
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         let initialCount = emulator.frameCount
         emulator.isRunning = true
         // Feed the same clock callback deterministically; vsync delivery is suspended
@@ -746,12 +793,12 @@ final class AtariEmulatorTests: XCTestCase {
         emulator.isRunning = false
     }
 
-    func testJoystickCarouselWrapsRepeatsAndStopsAtNeutral() throws {
+    func testJoystickCarouselWrapsRepeatsAndStopsAtNeutral() async throws {
         let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
         for name in ["First", "Second"] {
             let source = directory.appending(path: name + ".a26")
             try diagnosticData().write(to: source)
-            emulator.importROM(from: source)
+            await emulator.importROM(from: source)
         }
         let model = ArcadeModel(emulator: emulator)
         model.soundEnabled = false
@@ -808,6 +855,111 @@ final class AtariEmulatorTests: XCTestCase {
         }
     }
 
+    func testCartridgeStartResumesLatestAndPickerLoadsTheHighlightedROMsChosenState() async throws {
+        let library = directory.appending(path: "Library")
+        let emulator = AtariEmulator(directory: library)
+        let source = directory.appending(path: "Checkpoint.a26")
+        let rom = try diagnosticData()
+        try rom.write(to: source)
+        await emulator.importROM(from: source)
+        let selected = try XCTUnwrap(emulator.cartridges.first)
+        XCTAssertTrue(emulator.saveState())
+        let manualFrame = emulator.frameCount
+        emulator.isRunning = true
+        emulator.advance(1)
+        emulator.advance(1.1)
+        emulator.isRunning = false
+        let autoFrame = emulator.frameCount
+        XCTAssertGreaterThan(autoFrame, manualFrame)
+        let other = directory.appending(path: "Other.bin")
+        var otherROM = rom
+        otherROM[1000] ^= 1
+        try otherROM.write(to: other)
+        await emulator.importROM(from: other)
+
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.libraryIndex = 1
+        model.faceButtonHeld(.a, pressed: true)
+        model.startPause()
+        model.faceButtonHeld(.a, pressed: false)
+        model.faceButtonAction(.a)
+        XCTAssertFalse(model.playing)
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "start")
+        XCTAssertNotEqual(emulator.loadedCartridgeID, selected.id)
+        model.faceButtonAction(.x)
+        XCTAssertTrue(model.playing)
+        XCTAssertEqual(emulator.loadedCartridgeID, selected.id)
+        XCTAssertEqual(emulator.frameCount, autoFrame)
+        model.openGameLibrary()
+
+        emulator.open(try XCTUnwrap(emulator.cartridges.last))
+        model.startPause()
+        model.move(0, vertical: 1)
+        model.faceButtonAction(.a)
+        let saves = try XCTUnwrap(model.cartridgeMenu?.saves)
+        XCTAssertEqual(saves.map(\.slot), [.automatic, .manual])
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "automatic")
+        XCTAssertNotEqual(emulator.loadedCartridgeID, selected.id, "Browsing saves must not switch cartridges")
+        XCTAssertEqual(model.librarySelectionIndex, 1)
+        model.move(0, vertical: 1)
+        model.faceButtonAction(.x)
+        XCTAssertTrue(model.playing)
+        XCTAssertNil(model.cartridgeMenu)
+        XCTAssertEqual(emulator.loadedCartridgeID, selected.id)
+        XCTAssertEqual(emulator.frameCount, manualFrame)
+        model.playing = false
+    }
+
+    func testCartridgeMenuWithoutSavesAndConfirmedDeletionOfOnlyLibraryCopy() async throws {
+        let library = directory.appending(path: "Library")
+        let source = directory.appending(path: "Original.bin")
+        try diagnosticData().write(to: source)
+        let emulator = AtariEmulator(directory: library)
+        await emulator.importROM(from: source)
+        let cartridge = try XCTUnwrap(emulator.cartridges.first)
+        let model = ArcadeModel(emulator: emulator)
+        model.soundEnabled = false
+        model.libraryIndex = 1
+        model.startPause()
+        model.move(0, vertical: 1)
+        model.jump()
+        XCTAssertEqual(model.cartridgeMenu?.page, .saves)
+        XCTAssertTrue(try XCTUnwrap(model.cartridgeMenu?.saves).isEmpty)
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "back")
+        model.faceButtonAction(.y)
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "saves")
+        model.startPause() // Back to the same ROM.
+        XCTAssertEqual(model.librarySelectionIndex, 1)
+        model.startPause()
+        model.jump()
+        XCTAssertTrue(model.playing, "Start must also work for a game without any state")
+        XCTAssertTrue(emulator.saveState())
+        model.openGameLibrary()
+        model.startPause()
+        model.cartridgeMenuControls.focus("delete")
+        model.jump()
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "back")
+        model.jump() // The default action cancels deletion.
+        XCTAssertEqual(emulator.cartridges.count, 1)
+        XCTAssertEqual(model.cartridgeMenuControls.selectedID, "delete")
+        model.jump()
+        model.move(0, vertical: 1)
+        model.jump()
+        XCTAssertNil(model.cartridgeMenu)
+        XCTAssertTrue(model.showGames)
+        XCTAssertEqual(model.librarySelectionIndex, 0)
+        XCTAssertNil(emulator.loadedName)
+        XCTAssertNil(emulator.loadedCartridgeID)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: library.appending(path: cartridge.fileName).path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: source.path))
+        let reopened = AtariEmulator(directory: library)
+        XCTAssertTrue(reopened.cartridges.isEmpty)
+        await reopened.importROM(from: source)
+        let imported = try XCTUnwrap(reopened.cartridges.first)
+        XCTAssertEqual(Set(try reopened.availableSaves(for: imported).map(\.slot)), [.manual, .automatic])
+    }
+
     func testSettingsOpensInsideDisplayAndBlocksCarouselInput() {
         let emulator = AtariEmulator(directory: directory.appending(path: "Library"))
         let model = ArcadeModel(emulator: emulator)
@@ -827,13 +979,13 @@ final class AtariEmulatorTests: XCTestCase {
         XCTAssertTrue(model.showGames)
     }
 
-    func testCoreSettingsPersistValidateAndApplyPaletteWithoutReload() throws {
+    func testCoreSettingsPersistValidateAndApplyPaletteWithoutReload() async throws {
         let library = directory.appending(path: "Library")
         let emulator = AtariEmulator(directory: library)
         XCTAssertEqual(emulator.coreOptions.count, 6)
         let source = directory.appending(path: "Settings.a26")
         try diagnosticData().write(to: source)
-        emulator.importROM(from: source)
+        await emulator.importROM(from: source)
         let cartridge = try XCTUnwrap(emulator.cartridges.first)
         for _ in 0..<120 { XCTAssertTrue(DA2600Run()) }
         func video() throws -> Data {
